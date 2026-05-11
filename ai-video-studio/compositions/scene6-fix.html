@@ -1,0 +1,80 @@
+<template id="scene6-fix-template">
+  <div
+    data-composition-id="scene6-fix"
+    data-start="22" data-width="1080" data-height="1920" data-duration="6"
+  >
+    <div class="s6-layout">
+      <!-- Blueprint Scene 8: Solution Reveal (22-24s) -->
+      <div class="s6-fix" id="s6-fix">
+        <p class="white-small">HERE IS</p>
+        <div class="purple-bar">THE FIX:</div>
+        <p class="yellow-small">3 MODIFIERS</p>
+      </div>
+
+      <!-- Blueprint Scene 9: Step 1 (24-26s) -->
+      <div class="s6-step1" id="s6-step1">
+        <div class="purple-circle">1</div>
+        <p class="white">Write in</p>
+        <p class="yellow">SHORT, PUNCHY</p>
+        <p class="white">sentences.</p>
+        <div class="clipboard" id="s6-clip">📋</div>
+      </div>
+
+      <!-- Blueprint Scene 10: Step 2 (26-28s) -->
+      <div class="s6-step2" id="s6-step2">
+        <div class="purple-circle">2</div>
+        <p class="white">Use contractions</p>
+        <div class="morph-box">
+          <span class="old">do not</span>
+          <span class="arrow">➜</span>
+          <span class="new">don't</span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene6-fix"] {
+        position: absolute; inset: 0;
+        padding: 80px; pointer-events: none;
+      }
+      .s6-layout { position: relative; width: 100%; height: 100%; }
+      .white { font-family: 'Outfit', sans-serif; font-weight: 900; color: #fff; font-size: 60px; margin: 0; }
+      .yellow { font-family: 'Outfit', sans-serif; font-weight: 900; color: #FFD600; font-size: 70px; margin: 0; }
+      
+      .s6-fix { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .white-small { color: #fff; font-size: 40px; font-weight: 900; }
+      .purple-bar { background: #7B2FFF; color: #fff; font-size: 120px; font-weight: 900; padding: 20px 60px; margin: 10px 0; }
+      .yellow-small { color: #FFD600; font-size: 40px; font-weight: 900; }
+
+      .s6-step1, .s6-step2 { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .purple-circle { background: #7B2FFF; color: #fff; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 900; margin-bottom: 30px; }
+      .clipboard { font-size: 200px; opacity: 0.3; margin-top: 40px; }
+
+      .morph-box { display: flex; align-items: center; gap: 30px; background: #fff; padding: 20px 40px; border-radius: 20px; margin-top: 30px; }
+      .old { color: #888; text-decoration: line-through; font-size: 50px; font-family: 'Roboto Mono', monospace; }
+      .arrow { color: #7B2FFF; font-size: 60px; }
+      .new { color: #000; font-size: 70px; font-weight: 900; font-family: 'Roboto Mono', monospace; }
+    </style>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // 22-24s: The Fix
+        tl.to('#s6-fix', { opacity: 1, scale: 1.1, duration: 0.5 }, 0);
+        tl.to('#s6-fix', { opacity: 0, duration: 0.3 }, 1.9);
+
+        // 24-26s: Step 1
+        tl.to('#s6-step1', { opacity: 1, x: 20, duration: 0.4 }, 2.0);
+        tl.to('#s6-clip', { rotation: 5, repeat: -1, yoyo: true, duration: 1 }, 2.0);
+        tl.to('#s6-step1', { opacity: 0, duration: 0.3 }, 3.9);
+
+        // 26-28s: Step 2
+        tl.to('#s6-step2', { opacity: 1, y: -20, duration: 0.4 }, 4.0);
+
+        tl.set({}, {}, 6);
+        window.__timelines['scene6-fix'] = tl;
+      })();
+    </script>
+  </div>
+</template>

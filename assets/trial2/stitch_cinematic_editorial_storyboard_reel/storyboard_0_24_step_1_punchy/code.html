@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CHRONOS - Short Punchy Sentences</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#11002d",
+                        "surface": "#fcf9f2",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed-dim": "#dfc38b",
+                        "secondary-fixed": "#fcdfa5",
+                        "primary-fixed": "#e5e2e1",
+                        "outline": "#747878",
+                        "secondary-container": "#f9dca2",
+                        "tertiary-fixed": "#ecdcff",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container": "#f1eee7",
+                        "secondary": "#705c2d",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#898888",
+                        "background": "#fcf9f2",
+                        "surface-container-high": "#ebe8e1",
+                        "surface-container-low": "#f6f3ec",
+                        "on-secondary-fixed-variant": "#574418",
+                        "on-surface": "#1c1c18",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#2c0f55",
+                        "on-primary-fixed-variant": "#474746",
+                        "primary-container": "#212121",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#977bc5",
+                        "primary": "#0a0a0a",
+                        "outline-variant": "#c4c7c7",
+                        "tertiary-fixed-dim": "#d5baff",
+                        "surface-container-highest": "#e5e2db",
+                        "on-background": "#1c1c18",
+                        "on-secondary-container": "#756031",
+                        "inverse-on-surface": "#f3f0e9",
+                        "on-tertiary-fixed-variant": "#53397d",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-tertiary-fixed": "#26074f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dcdad3",
+                        "surface-bright": "#fcf9f2",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e5e2db",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#31312c",
+                        "on-error-container": "#93000a"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "gutter": "16px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "stack-sm": "8px",
+                        "safe-margin": "32px"
+                    },
+                    fontFamily: {
+                        "serif-sub": ["Newsreader", "serif"],
+                        "hero-lg": ["Epilogue", "sans-serif"],
+                        "label-caps": ["Epilogue", "sans-serif"],
+                        "hero-xl": ["Epilogue", "sans-serif"],
+                        "body-reg": ["Newsreader", "serif"],
+                        "background-ghost": ["Epilogue", "sans-serif"]
+                    },
+                    fontSize: {
+                        "serif-sub": ["24px", { lineHeight: "32px", fontWeight: "400" }],
+                        "hero-lg": ["48px", { lineHeight: "52px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "600" }],
+                        "hero-xl": ["72px", { lineHeight: "76px", letterSpacing: "-0.03em", fontWeight: "800" }],
+                        "body-reg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "background-ghost": ["120px", { lineHeight: "110px", fontWeight: "900" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .texture-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .soft-falloff-shadow {
+            box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.05), -5px -5px 20px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex items-center justify-center font-body-reg texture-grain relative">
+<!-- Atmospheric Depth: Ghost Typography -->
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none z-0">
+<span class="font-background-ghost text-background-ghost tracking-tighter text-tertiary transform -rotate-12 select-none">PUNCHY</span>
+</div>
+<!-- Cinematic Lighting Glow -->
+<div class="absolute top-0 right-0 w-[150%] h-[150%] bg-gradient-to-bl from-tertiary-fixed/30 via-transparent to-transparent pointer-events-none z-0 transform -translate-x-1/4 -translate-y-1/4 rounded-full blur-3xl opacity-60"></div>
+<!-- TopAppBar -->
+<header class="absolute docked full-width top-0 z-20 flex justify-between items-center w-full px-safe-margin pt-stack-sm bg-transparent text-primary no-border bg-gradient-to-b from-surface-container-low/50 to-transparent flat no shadows md:flex hidden">
+<div class="flex items-center gap-2 hover:opacity-80 transition-opacity scale-95 transition-transform duration-300">
+<span class="material-symbols-outlined text-outline">watch</span>
+</div>
+<div class="font-hero-lg text-hero-lg tracking-tighter text-primary">CHRONOS</div>
+<div class="flex items-center gap-2 hover:opacity-80 transition-opacity scale-95 transition-transform duration-300">
+<span class="material-symbols-outlined text-outline">auto_awesome</span>
+</div>
+</header>
+<!-- Main Mobile Canvas (9:16 aspect ratio container) -->
+<main class="relative w-full max-w-[430px] aspect-[9/16] bg-surface-bright border border-outline-variant/30 rounded-xl overflow-hidden shadow-2xl flex flex-col z-10">
+<!-- Mobile Header Anchor -->
+<div class="absolute top-safe-margin left-safe-margin z-30 opacity-40 mix-blend-multiply">
+<span class="material-symbols-outlined text-4xl text-tertiary">watch</span>
+</div>
+<!-- Page Indicator -->
+<div class="absolute top-safe-margin right-safe-margin z-30">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest">09</span>
+</div>
+<!-- Content Canvas -->
+<div class="flex-1 flex flex-col items-center justify-center px-safe-margin relative z-20">
+<!-- Premium Card Layout -->
+<article class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-lg p-stack-md soft-falloff-shadow flex flex-col items-center text-center relative overflow-hidden">
+<!-- Numbered Badge -->
+<div class="absolute -top-6 -left-6 w-24 h-24 bg-tertiary-fixed/20 rounded-full flex items-center justify-center blur-md"></div>
+<div class="mb-stack-md relative">
+<div class="w-12 h-12 rounded-full border border-tertiary/20 flex items-center justify-center bg-surface">
+<span class="font-hero-lg text-[24px] text-tertiary">1</span>
+</div>
+</div>
+<!-- Typography Stack -->
+<div class="space-y-2 mb-stack-lg">
+<h2 class="font-hero-xl text-[40px] leading-[44px] tracking-tight text-primary">short, punchy</h2>
+<h2 class="font-hero-xl text-[40px] leading-[44px] tracking-tight text-primary">sentences.</h2>
+</div>
+<!-- Timestamp -->
+<div class="mt-auto opacity-60">
+<span class="font-label-caps text-label-caps text-outline">Timestamp 0:24</span>
+</div>
+</article>
+</div>
+<!-- Bottom Watch Anchor -->
+<div class="absolute bottom-safe-margin right-safe-margin z-30 opacity-40 mix-blend-multiply transform rotate-45">
+<span class="material-symbols-outlined text-4xl text-tertiary">watch</span>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="absolute docked full-width bottom-0 z-50 w-full flex justify-around items-center px-safe-margin pb-stack-md bg-transparent bg-gradient-to-t from-surface-container-highest/30 to-transparent flat no shadows md:hidden">
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">hourglass_empty</span>
+</a>
+<!-- Active (Intent Match for Timestamp/Chronos context) -->
+<a class="flex flex-col items-center justify-center text-secondary scale-110 hover:text-primary transition-colors transition-all duration-500 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">flare</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+</a>
+</nav>
+<!-- Progress Indicator -->
+<div class="absolute top-0 left-0 h-[2px] bg-secondary w-1/4 z-50"></div>
+</main>
+</body></html>

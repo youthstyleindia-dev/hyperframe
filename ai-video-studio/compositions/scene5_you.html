@@ -1,0 +1,25 @@
+<template>
+  <div id="scene5_you" class="scene-layer" style="justify-content: center; align-items: center; text-align: center;">
+    <div class="ghost-bg-text">YOU</div>
+    
+    <div style="margin-top: 400px;">
+      <div class="headline-text" style="color: var(--text-white); font-size: 80px; letter-spacing: 0.1em;">PROBLEM IS...</div>
+      <div class="hero-word" style="color: var(--accent-yellow); font-size: 320px; line-height: 0.8;">YOU</div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene5_you'] = tl;
+
+    tl.from('#scene5_you', { opacity: 0, duration: 0.5 })
+      .from('.headline-text', { y: 20, opacity: 0, duration: 0.8, ease: "power2.out" }, 0.2)
+      .from('.hero-word', { scale: 0.8, opacity: 0, duration: 1, ease: "expo.out" }, 0.5)
+      .from('.ghost-bg-text', { scale: 0.5, opacity: 0, duration: 2, ease: "power1.out" }, 0);
+      
+    // External camera zoom handled by app.js (Master Timeline)
+  })();
+</script>

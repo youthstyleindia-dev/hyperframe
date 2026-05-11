@@ -1,0 +1,58 @@
+<template id="seam-treatment-template">
+  <div
+    data-composition-id="seam-treatment"
+    data-start="0" data-width="1080" data-height="1920" data-duration="40"
+  >
+    <!-- Elite Spatial Treatment: Cinematic Blur Falloff & Depth Voids -->
+    <div class="bottom-gradient" id="bottom-bar"></div>
+    <div class="top-vignette"></div>
+    <div class="depth-lines" id="depth-lines">
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+
+    <style>
+      [data-composition-id="seam-treatment"] {
+        position: absolute; inset: 0; pointer-events: none;
+      }
+      
+      /* Readability Foundation */
+      .bottom-gradient {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 500px;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+        opacity: 0.8;
+      }
+      
+      .top-vignette {
+        position: absolute; left: 0; right: 0; top: 0; height: 350px;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+      }
+
+      /* Depth Architecture: Horizontal guidelines that drift with the speaker */
+      .depth-lines {
+        position: absolute; inset: 0; opacity: 0.1;
+      }
+      .line {
+        position: absolute; left: 0; right: 0; height: 1px; background: #fff;
+      }
+      .line:nth-child(1) { top: 38%; } /* Rule of thirds: Face line */
+      .line:nth-child(2) { top: 62%; } /* Rule of thirds: Graphic line */
+    </style>
+
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        
+        // Elite Parallax: Background lines drift slower than foreground
+        tl.to('#depth-lines', { y: 20, duration: 40, ease: "none" }, 0);
+        
+        // Intensity Shift at Solution Zone (0:22)
+        tl.to('#bottom-bar', { height: 600, opacity: 0.9, duration: 1 }, 22);
+
+        tl.set({}, {}, 40);
+        window.__timelines['seam-treatment'] = tl;
+      })();
+    </script>
+  </div>
+</template>

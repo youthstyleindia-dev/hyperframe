@@ -1,0 +1,40 @@
+<template>
+  <div id="scene3_typing" class="scene-layer">
+    <div class="headline-text" style="color: var(--text-white); width: 600px;">WRITE ME A CAPTION...</div>
+    
+    <div style="position: absolute; right: 80px; top: 50%; transform: translateY(-50%);">
+      <div class="typing-box antigravity-float glow-blue">
+        <span id="typing-text"></span><span class="cursor"></span>
+      </div>
+      
+      <!-- Antigravity Chat Bubble -->
+      <div class="chat-bubble antigravity-float glow-white" style="position: absolute; top: -150px; left: -100px; width: 400px; opacity: 0.8;">
+        <div style="font-size: 20px; color: var(--text-slate); margin-bottom: 10px;">PROMPT:</div>
+        <div style="font-size: 24px;">"write me a caption about AI..."</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene3_typing'] = tl;
+
+    const textToType = "write me a caption...";
+    
+    tl.from('#scene3_typing', { opacity: 0, duration: 0.5 })
+      .from('.headline-text', { x: -50, opacity: 0, duration: 0.8, ease: "power2.out" }, 0.2)
+      .from('.typing-box', { scale: 0.9, opacity: 0, duration: 0.6, ease: "back.out(1.2)" }, 0.4)
+      .to('#typing-text', {
+        duration: 2,
+        text: {
+          value: textToType,
+          delimiter: ""
+        },
+        ease: "none"
+      }, 1.0)
+      .to('.cursor', { opacity: 0, repeat: -1, yoyo: true, duration: 0.4 }, 0);
+  })();
+</script>

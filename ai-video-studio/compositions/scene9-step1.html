@@ -1,0 +1,48 @@
+<template id="scene9-solution-step1-template">
+  <div
+    data-composition-id="scene9-solution-step1"
+    data-start="24" data-width="1080" data-height="1920" data-duration="2"
+  >
+    <div class="s9-layout">
+      <div class="s9-card" id="s9-card">
+        <div class="card-num">1</div>
+        <div class="card-title">Short & Punchy</div>
+        <div class="card-body">
+          <div class="line" id="s9-l1">This is a short sentence.</div>
+          <div class="line" id="s9-l2">It hits harder.</div>
+          <div class="line" id="s9-l3">Try it.</div>
+        </div>
+        <div class="scribble highlight-purple">AUTHORITY</div>
+      </div>
+      <div class="s9-caption">
+        <div class="line white">Write in <span class="highlight-yellow">SHORT,</span></div>
+        <div class="line white"><span class="highlight-yellow">PUNCHY</span> sentences.</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene9-solution-step1"] { position: absolute; inset: 0; }
+      .s9-layout { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 400px; }
+      .s9-card { position: absolute; top: 20%; right: 100px; width: 500px; background: #111; border-radius: 20px; padding: 60px; border: 1px solid rgba(255,255,255,0.1); box-shadow: var(--shadow-premium); transform: rotate(2deg); opacity: 0; }
+      .card-num { position: absolute; top: -30px; left: -30px; width: 80px; height: 80px; background: var(--accent-solution); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 40px; color: #fff; }
+      .card-title { font-family: var(--font-display); font-weight: 900; font-size: 35px; color: #fff; margin-bottom: 20px; }
+      .line { font-family: var(--font-body); font-size: 30px; color: var(--text-secondary); margin-bottom: 15px; opacity: 0; }
+      .scribble { position: absolute; bottom: 20px; right: 20px; font-family: var(--font-script); font-size: 35px; opacity: 0.6; }
+      .s9-caption { text-align: center; }
+      .s9-caption .line { font-family: var(--font-display); font-weight: 900; font-size: 55px; }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#s9-card', { x: 100, opacity: 0, rotate: 5 }, { x: 0, opacity: 1, rotate: 2, duration: 0.6, ease: "power2.out" }, 0.2);
+        tl.to('#s9-l1', { opacity: 1, x: 10, duration: 0.3 }, 0.6);
+        tl.to('#s9-l2', { opacity: 1, x: 10, duration: 0.3 }, 0.9);
+        tl.to('#s9-l3', { opacity: 1, x: 10, duration: 0.3 }, 1.2);
+        tl.set({}, {}, 2);
+        window.__timelines['scene9-solution-step1'] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,29 @@
+<template>
+  <div id="scene2_hook_cont" class="scene-layer">
+    <div class="ghost-bg-text">MODIFIER</div>
+    <div class="pocket-watch watch-tl" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6zdPWYXy-6quR93glJ00nRNvROYH0EeP_J1nBYEKBBlbTNfsw15X8JQDTLGthi3GrMGGlFnCHOQ73uF3jGLwmyrXsw8E2Ro-bg-C6W7Fk0N_gyFtfWkhL_HK1ZoK9ED5BKrZjjktGztGzq7JZLjiuSFsxcpvqN1dADOzjnRVoh7wK1OWDmuT0bkkPcE_kRtRSYJ64H8WOZmeSeIYQKEF3RYbcFrl0gxrsNuAoDpzxkzqJAhZ8bqVIw8eP1LZmsqsruevRVONRXekP'); opacity: 0.4;"></div>
+    
+    <div class="flex-col" style="margin-top: auto; margin-bottom: 200px; align-items: center; width: 100%;">
+      <div class="serif-text" style="margin-bottom: 20px;">And it's because you're missing this</div>
+      <div style="position: relative;">
+        <div class="hero-word" style="font-size: 110px;">one modifier.</div>
+        <svg class="curve-svg" style="position: absolute; bottom: -10px; left: 0; width: 100%; height: 40px; overflow: visible;" viewbox="0 0 100 20">
+          <path d="M2 18C30 2 70 2 98 18" stroke="#dfc38b" stroke-width="2" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene2_hook_cont'] = tl;
+
+    tl.from('#scene2_hook_cont', { opacity: 0, duration: 0.5 })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 1, ease: "power2.out" })
+      .from('.hero-word', { scale: 0.9, opacity: 0, duration: 0.8, ease: "back.out(1.2)" }, "-=0.4")
+      .from('.curve-svg path', { strokeDasharray: 100, strokeDashoffset: 100, duration: 1, ease: "power2.inOut" }, "-=0.2");
+  })();
+</script>

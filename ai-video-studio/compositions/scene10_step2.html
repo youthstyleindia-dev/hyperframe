@@ -1,0 +1,43 @@
+<template>
+  <div id="scene10_step2" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">STEP 02</div>
+    
+    <div class="flex-col" style="align-items: center; width: 100%; text-align: center;">
+      <div style="width: 100px; height: 100px; background: #8B5CF6; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin-bottom: 40px; color: white; font-family: var(--font-sans); font-size: 48px; font-weight: 800;">2</div>
+      
+      <div class="serif-text" style="margin-bottom: 40px;">Use contractions.</div>
+      
+      <div class="flex-col" style="gap: 20px; width: 80%; align-items: center;">
+        <div class="output-card" style="background: white; border: 1px solid #ebe8e1; color: #747878;">
+          <div class="label-text">do not</div>
+          <div class="red-x" style="color: #ba1a1a;">✕</div>
+        </div>
+        
+        <svg width="40" height="40" viewbox="0 0 24 24" fill="none" stroke="#747878" stroke-width="2" id="arrow-down">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+        
+        <div class="output-card" style="background: #1c1c18; border: none; color: white;">
+          <div class="hero-word" style="font-size: 60px; color: white;">don't</div>
+          <div class="red-x" style="color: #8B5CF6;">✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene10_step2'] = tl;
+
+    tl.from('#scene10_step2', { opacity: 0, duration: 0.5 })
+      .from('.scene-layer > div:nth-child(2) > div:first-child', { scale: 0, rotation: 45, duration: 0.6, ease: "back.out(1.7)" })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.output-card:first-child', { x: -30, opacity: 0, duration: 0.6 }, "-=0.4")
+      .from('#arrow-down', { scale: 0, opacity: 0, duration: 0.4 }, "-=0.2")
+      .from('.output-card:last-child', { x: 30, opacity: 0, duration: 0.6 }, "-=0.2")
+      .from('.red-x', { scale: 2, opacity: 0, duration: 0.4, stagger: 0.3, ease: "bounce.out" });
+  })();
+</script>

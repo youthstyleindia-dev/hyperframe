@@ -1,0 +1,50 @@
+<template id="scene1-hook-template">
+  <div
+    data-composition-id="scene1-hook"
+    data-start="0" data-width="1080" data-height="1920" data-duration="2"
+  >
+    <div class="s1-layout">
+      <div class="s1-caption">
+        <div class="line white">Your AI content</div>
+        <div class="line yellow kinetic-text" id="s1-robotic">ROBOTIC.</div>
+      </div>
+      <div class="s1-sketch" id="s1-sketch">
+        <svg viewBox="0 0 200 200" class="robot-svg">
+          <path d="M50 80 H150 V150 H50 Z" fill="none" stroke="white" stroke-width="3" />
+          <path d="M70 60 H130 V80 H70 Z" fill="none" stroke="white" stroke-width="3" />
+          <circle cx="85" cy="70" r="5" fill="var(--accent-problem)" />
+          <circle cx="115" cy="70" r="5" fill="var(--accent-problem)" />
+          <path d="M40 100 L20 120" stroke="white" stroke-width="2" />
+          <path d="M160 100 L180 120" stroke="white" stroke-width="2" />
+        </svg>
+        <div class="error-badge">ERROR</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene1-hook"] { position: absolute; inset: 0; }
+      .s1-layout { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 200px; }
+      .s1-caption { text-align: center; margin-bottom: 50px; }
+      .line { font-family: var(--font-display); font-weight: 700; font-size: 60px; color: #fff; }
+      .kinetic-text { font-size: 180px; margin-top: 10px; text-shadow: 0 0 50px rgba(255, 214, 0, 0.4); }
+      .s1-sketch { position: absolute; bottom: 350px; right: 50px; width: 300px; transform: rotate(5deg); opacity: 0; }
+      .robot-svg { filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+      .error-badge { position: absolute; top: -20px; right: -20px; background: var(--accent-error); color: #fff; padding: 5px 15px; font-family: var(--font-display); font-weight: 900; font-size: 24px; transform: rotate(15deg); }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#s1-robotic', { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 0.8);
+        tl.fromTo('#s1-sketch', { x: 100, opacity: 0, rotate: 15 }, { x: 0, opacity: 0.7, rotate: 5, duration: 0.6, ease: "power2.out" }, 1.0);
+        
+        // Finite repeat (4 times over 0.2s)
+        tl.to('#s1-robotic', { x: 3, duration: 0.05, repeat: 3, yoyo: true }, 0.8);
+
+        tl.set({}, {}, 2);
+        window.__timelines['scene1-hook'] = tl;
+      })();
+    </script>
+  </div>
+</template>

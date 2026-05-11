@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM-py — Agentic Research Cinematic</title>
+  <link rel="stylesheet" href="style_part5_notebooklm.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="part5_main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+
+    <!-- ── BACKGROUND TEXTURES ── -->
+    <div id="grain-overlay"></div>
+    <div id="vignette"></div>
+    <div id="scanlines"></div>
+
+    <!-- ── SUBJECT LAYER ── -->
+    <div id="face-wrapper">
+      <video
+        id="face-video"
+        src="../video-to-edit/video2.mp4"
+        data-start="0"
+        data-duration="22"
+        data-track-index="0"
+        playsinline
+        muted></video>
+    </div>
+
+    <!-- ── SCENE LAYERS (AI VIDEO RANKING) ── -->
+    <!-- S1: HOOK (0:00–0:05) -->
+    <div class="scene-layer" id="s1">
+      <div id="s1-status-pill" class="glass-card" style="position:absolute; top:80px; left:50%; transform:translateX(-50%); padding:10px 30px; border-radius:30px; background:rgba(0,0,0,0.8); display:flex; align-items:center; gap:15px; border:1px solid var(--cyan);">
+        <div style="width:12px; height:12px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan);"></div>
+        <div style="font-family:var(--font-mono); font-size:18px; color:var(--cyan);">STATUS: MANUAL SEARCH</div>
+      </div>
+      <div id="s1-main">
+        <div id="s1-eyebrow" class="glitch-text">STILL DOING IT</div>
+        <div id="s1-title" class="hero-text" style="font-size: 160px; color:var(--yellow);">MANUALLY?</div>
+        <div id="s1-sub">MOST RESEARCHERS ARE <span class="accent-red">STUCK</span></div>
+      </div>
+    </div>
+
+    <!-- S2: PROBLEM (0:05–0:10) -->
+    <div class="scene-layer" id="s2">
+      <div class="grid-layout" style="display:grid; grid-template-columns:1fr 1fr; gap:40px; padding:60px;">
+        <div class="glass-card source-card" id="card-pdf">
+          <img src="https://img.icons8.com/ios/100/ffffff/pdf.png" style="width:100px;">
+          <div class="red-x" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:200px; color:var(--red); opacity:0;">✕</div>
+        </div>
+        <div class="glass-card source-card" id="card-url">
+          <img src="https://img.icons8.com/ios/100/ffffff/link.png" style="width:100px;">
+          <div class="red-x" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:200px; color:var(--red); opacity:0;">✕</div>
+        </div>
+        <div class="glass-card source-card" id="card-yt">
+          <img src="https://img.icons8.com/ios/100/ffffff/youtube.png" style="width:100px;">
+          <div class="red-x" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:200px; color:var(--red); opacity:0;">✕</div>
+        </div>
+        <div class="glass-card source-card" id="card-drive">
+          <img src="https://img.icons8.com/ios/100/ffffff/google-drive.png" style="width:100px;">
+          <div class="red-x" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:200px; color:var(--red); opacity:0;">✕</div>
+        </div>
+      </div>
+      <div id="s2-title" class="hero-text" style="position:absolute; bottom:200px; width:100%; text-align:center; font-size:100px;">TIME SINK</div>
+    </div>
+
+    <!-- S3: AGITATION (0:10–0:15) -->
+    <div class="scene-layer" id="s3">
+      <div id="s3-content" style="text-align:center;">
+        <div style="font-size:80px; opacity:0.6;">16 HOURS</div>
+        <div style="font-size:200px; font-weight:900; color:var(--cyan); line-height:0.8;">16<br>SEC</div>
+        <div style="font-size:60px; margin-top:40px;">BY AGENTS</div>
+      </div>
+    </div>
+
+    <!-- S4: SOLUTION (0:15–0:20) -->
+    <div class="scene-layer" id="s4">
+      <div id="curtain-reveal" style="position:absolute; inset:0; background:var(--void); transform:scaleY(0); transform-origin:top; z-index:100;"></div>
+      <div id="s4-terminal" class="glass-card" style="width:900px; height:600px; padding:40px; font-family:var(--font-mono); font-size:32px; color:var(--cyan);">
+        <div style="color:var(--slate);">> pip install notebooklm-py</div>
+        <div style="margin-top:20px;">> notebooklm add-research "deep"</div>
+        <div id="cursor" style="display:inline-block; width:20px; height:40px; background:var(--cyan); margin-left:10px;"></div>
+      </div>
+      <div id="s4-title" class="hero-text" style="position:absolute; bottom:150px; font-size:120px;">AUTONOMY</div>
+    </div>
+
+    <!-- S5: CTA (0:20–0:22) -->
+    <div class="scene-layer" id="s5">
+      <div id="folder-container" style="position:relative; width:400px; height:300px;">
+        <div id="folder-back" style="position:absolute; inset:0; background:var(--cyan); border-radius:20px; opacity:0.3;"></div>
+        <div id="script-paper" style="position:absolute; top:20px; left:40px; width:320px; height:400px; background:white; color:black; padding:20px; font-family:var(--font-mono); font-size:14px; border-radius:5px; transform:translateY(100px);">
+          import notebooklm<br><br>
+          agent = notebooklm.Agent()<br>
+          agent.research("AI News")<br>
+          agent.generate_report()
+        </div>
+        <div id="folder-front" style="position:absolute; inset:0; background:var(--cyan); border-radius:20px; clip-path: polygon(0 20%, 40% 20%, 50% 0, 100% 0, 100% 100%, 0 100%);"></div>
+      </div>
+      <div id="s5-cta" class="hero-text" style="margin-top:100px; font-size:100px; text-align:center;">COMMENT<br><span style="color:var(--cyan);">'AGENT'</span></div>
+    </div>
+
+    <!-- ── CAPTION LAYER ── -->
+    <div id="captions-layer">
+      <div id="caption-text"></div>
+    </div>
+
+    <!-- ── FLASH TRANSITIONS ── -->
+    <div id="flash-white"></div>
+    <div id="flash-cyan"></div>
+    <div id="thermal-distortion"></div>
+
+    <audio
+      id="face-audio"
+      src="../video-to-edit/part5_audio.wav"
+      data-start="0"
+      data-duration="22"
+      data-track-index="50"
+      data-volume="1"></audio>
+  </div>
+
+  <script src="app_part5_notebooklm.js"></script>
+</body>
+</html>

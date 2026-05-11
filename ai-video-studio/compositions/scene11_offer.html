@@ -1,0 +1,34 @@
+<template>
+  <div id="scene11_offer" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">LIBRARY</div>
+    
+    <div class="flex-col" style="align-items: center; width: 100%; text-align: center;">
+      <div class="serif-text" style="margin-bottom: 40px;">and I will send you my full</div>
+      
+      <div class="library-box" style="width: 400px; height: 500px; background: white; border-radius: 12px; border: 1px solid #ebe8e1; box-shadow: 20px 40px 80px rgba(0,0,0,0.1); position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;">
+        <div style="width: 100px; height: 100px; background: #8B5CF6; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white;">
+          <svg width="60" height="60" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+        </div>
+        <div class="hero-word" style="font-size: 60px;">50-modifier library</div>
+        <div class="purple-glow" style="position: absolute; inset: 0; box-shadow: 0 0 40px rgba(139, 92, 246, 0.4); border-radius: 12px; opacity: 0;"></div>
+      </div>
+      
+      <div class="hero-word" style="margin-top: 60px; font-size: 100px;">instantly.</div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene11_offer'] = tl;
+
+    tl.from('#scene11_offer', { opacity: 0, duration: 0.5 })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.library-box', { y: 100, rotation: 5, opacity: 0, duration: 1, ease: "back.out(1.2)" }, 0.4)
+      .from('.library-box .hero-word', { opacity: 0, scale: 0.9, duration: 0.6 }, 0.8)
+      .from('footer h1', { scale: 0.8, opacity: 0, duration: 0.6 }, 1.2)
+      .to('.purple-glow', { opacity: 1, duration: 1, repeat: -1, yoyo: true }, 1.5);
+  })();
+</script>

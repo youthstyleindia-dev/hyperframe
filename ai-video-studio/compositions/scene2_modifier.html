@@ -1,0 +1,33 @@
+<template>
+  <div id="scene2_modifier" class="scene-layer">
+    <div class="headline-text" style="color: var(--accent-yellow); font-size: 80px;">1 MODIFIER</div>
+    
+    <div id="ui-tag-container" style="position: absolute; right: 80px; top: 400px; opacity: 0;">
+      <div class="ui-tag">MODIFIER</div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene2_modifier'] = tl;
+
+    tl.from('#scene2_modifier', { opacity: 0, duration: 0.3 })
+      .from('.headline-text', { y: -20, opacity: 0, duration: 0.6, ease: "power2.out" }, 0)
+      .to('#ui-tag-container', { 
+        x: -50, 
+        opacity: 1, 
+        duration: 0.8, 
+        ease: "power3.out" 
+      }, 0.3)
+      .to('#ui-tag-container', {
+        y: "+=20",
+        duration: 2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+  })();
+</script>

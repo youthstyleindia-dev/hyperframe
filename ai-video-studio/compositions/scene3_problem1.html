@@ -1,0 +1,30 @@
+<template>
+  <div id="scene3_problem1" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">GENERIC</div>
+    
+    <div class="flex-col" style="align-items: center; width: 100%;">
+      <div class="serif-text" style="max-width: 800px; text-align: center; margin-bottom: 60px;">Most creators type...</div>
+      
+      <div class="note-card" id="productivity-note">
+        <div style="font-size: 24px; color: #747878; margin-bottom: 20px; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px;">Draft 01</div>
+        <div class="handwriting-text">"write me a caption about productivity"</div>
+        <div style="position: absolute; top: 20px; right: 20px; opacity: 0.2;">
+          <svg width="40" height="40" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene3_problem1'] = tl;
+
+    tl.from('#scene3_problem1', { opacity: 0, duration: 0.5 })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 }, 0.2)
+      .from('#productivity-note', { y: 100, rotation: -10, opacity: 0, duration: 1, ease: "back.out(1.2)" }, 0.5)
+      .from('.handwriting-text', { opacity: 0, duration: 1.5, ease: "power1.inOut" }, 1.0);
+  })();
+</script>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM-py | Agentic Research</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body class="cinematic-body">
+  <div id="viewport" class="viewport-916">
+    <!-- Global Layers -->
+    <div id="background-grid"></div>
+    <div id="flash"></div>
+
+    <!-- Main Content Container -->
+    <div id="main-content">
+      <!-- Scene 5: NotebookLM (The Part 5 mentioned by user) -->
+      <div 
+        data-composition-id="scene5-notebooklm" 
+        data-composition-src="compositions/toolkit_scene5_notebooklm.html"
+        data-start="0" 
+        data-duration="10"
+      ></div>
+    </div>
+
+    <!-- Overlay Controls (Hidden in Render) -->
+    <div id="overlay-ui">
+      <div class="watermark">ANTIGRAVITY // CREATIVE DIRECTOR</div>
+    </div>
+  </div>
+
+  <style>
+    :root {
+      --bg-dark: #0C0C0F;
+      --nb-cyan: #00F0FF;
+    }
+
+    body.cinematic-body {
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #viewport {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: var(--bg-dark);
+      overflow: hidden;
+      box-shadow: 0 0 100px rgba(0, 240, 255, 0.1);
+      transform: scale(0.4); /* Fit in browser preview */
+    }
+
+    #background-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 100px 100px;
+      opacity: 0.3;
+    }
+
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #overlay-ui {
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      z-index: 500;
+    }
+
+    .watermark {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 32px;
+      letter-spacing: 4px;
+      opacity: 0.3;
+    }
+  </style>
+
+  <script>
+    // Simplified loader for demo
+    async function init() {
+      const el = document.querySelector('[data-composition-id]');
+      const src = el.getAttribute('data-composition-src');
+      const response = await fetch(src);
+      const html = await response.text();
+      const templateMatch = html.match(/<template[^>]*>([\s\S]*)<\/template>/);
+      
+      if (templateMatch) {
+        el.innerHTML = templateMatch[1];
+        const scripts = el.querySelectorAll('script');
+        scripts.forEach(s => {
+          const newScript = document.createElement('script');
+          newScript.textContent = s.textContent;
+          document.head.appendChild(newScript);
+        });
+
+        // Auto-play the timeline
+        setTimeout(() => {
+          if (window.__timelines && window.__timelines['scene5-notebooklm']) {
+            window.__timelines['scene5-notebooklm'].play();
+          }
+        }, 500);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>

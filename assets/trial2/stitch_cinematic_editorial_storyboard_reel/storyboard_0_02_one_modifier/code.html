@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CHRONOS - Missing Modifier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&amp;family=Newsreader:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#11002d",
+                    "surface": "#fcf9f2",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed-dim": "#dfc38b",
+                    "secondary-fixed": "#fcdfa5",
+                    "primary-fixed": "#e5e2e1",
+                    "outline": "#747878",
+                    "secondary-container": "#f9dca2",
+                    "tertiary-fixed": "#ecdcff",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container": "#f1eee7",
+                    "secondary": "#705c2d",
+                    "on-secondary-fixed": "#251a00",
+                    "on-primary-container": "#898888",
+                    "background": "#fcf9f2",
+                    "surface-container-high": "#ebe8e1",
+                    "surface-container-low": "#f6f3ec",
+                    "on-secondary-fixed-variant": "#574418",
+                    "on-surface": "#1c1c18",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#5f5e5e",
+                    "tertiary-container": "#2c0f55",
+                    "on-primary-fixed-variant": "#474746",
+                    "primary-container": "#212121",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#977bc5",
+                    "primary": "#0a0a0a",
+                    "outline-variant": "#c4c7c7",
+                    "tertiary-fixed-dim": "#d5baff",
+                    "surface-container-highest": "#e5e2db",
+                    "on-background": "#1c1c18",
+                    "on-secondary-container": "#756031",
+                    "inverse-on-surface": "#f3f0e9",
+                    "on-tertiary-fixed-variant": "#53397d",
+                    "on-primary-fixed": "#1b1c1c",
+                    "on-tertiary-fixed": "#26074f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dcdad3",
+                    "surface-bright": "#fcf9f2",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e5e2db",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#31312c",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-md": "24px",
+                    "stack-lg": "48px",
+                    "stack-sm": "8px",
+                    "safe-margin": "32px"
+            },
+            "fontFamily": {
+                    "serif-sub": [
+                            "Newsreader"
+                    ],
+                    "hero-lg": [
+                            "Epilogue"
+                    ],
+                    "label-caps": [
+                            "Epilogue"
+                    ],
+                    "hero-xl": [
+                            "Epilogue"
+                    ],
+                    "body-reg": [
+                            "Newsreader"
+                    ],
+                    "background-ghost": [
+                            "Epilogue"
+                    ]
+            },
+            "fontSize": {
+                    "serif-sub": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "hero-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "52px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "hero-xl": [
+                            "72px",
+                            {
+                                    "lineHeight": "76px",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-reg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "background-ghost": [
+                            "120px",
+                            {
+                                    "lineHeight": "110px",
+                                    "fontWeight": "900"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.03%22/%3E%3C/svg%3E');
+        }
+        
+        /* Subtle Falloff Shadow */
+        .shadow-falloff {
+            box-shadow: 20px 20px 40px -10px rgba(10, 10, 10, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Atmospheric Gradient Overlay (Light Falloff) -->
+<div class="absolute inset-0 bg-gradient-to-bl from-white/40 via-transparent to-surface-variant/30 pointer-events-none z-0"></div>
+<!-- Background Ghost Typography -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden select-none opacity-5">
+<span class="font-background-ghost text-background-ghost text-primary rotate-90 scale-150 transform translate-x-1/4">CHRONOS</span>
+</div>
+<!-- Top AppBar (from JSON) -->
+<header class="docked full-width top-0 absolute z-50 flex justify-between items-center w-full px-safe-margin pt-stack-sm no-border bg-gradient-to-b from-surface-container-low/50 to-transparent">
+<span class="material-symbols-outlined text-primary scale-95 transition-transform duration-300 hover:opacity-80">watch</span>
+<h1 class="font-hero-lg text-hero-lg tracking-tighter text-primary">CHRONOS</h1>
+<span class="material-symbols-outlined text-primary scale-95 transition-transform duration-300 hover:opacity-80">auto_awesome</span>
+</header>
+<!-- Main Content Canvas (9:16 Mobile Frame Focus) -->
+<main class="w-full max-w-md mx-auto aspect-[9/16] relative z-10 flex flex-col justify-center px-safe-margin mt-20 mb-20">
+<!-- Subtle Timestamp Anchor -->
+<div class="flex items-center gap-2 mb-stack-lg text-outline-variant">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-outline">0:02</span>
+<div class="h-px bg-outline-variant w-12"></div>
+</div>
+<div class="relative">
+<!-- Decorative Accent behind text -->
+<div class="absolute -inset-4 bg-gradient-to-tr from-secondary-container/20 to-transparent blur-2xl rounded-full z-0"></div>
+<p class="font-serif-sub text-serif-sub text-on-surface-variant mb-stack-sm relative z-10">
+                And it’s because you’re missing this
+            </p>
+<div class="relative inline-block z-10">
+<h2 class="font-hero-xl text-hero-xl text-primary leading-tight relative">
+                    one<br/>modifier.
+                </h2>
+<!-- Curved Stroke Accent (Pure CSS representation) -->
+<svg class="absolute -bottom-4 left-0 w-3/4 h-6 text-secondary overflow-visible" fill="none" viewbox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 18C30 2 70 2 98 18" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+</div>
+</main>
+<!-- Bottom Left Page Label -->
+<div class="absolute bottom-safe-margin left-safe-margin z-20 pointer-events-none">
+<span class="font-label-caps text-label-caps uppercase tracking-widest text-outline">02</span>
+</div>
+<!-- Bottom Right Decorative Watch Motif -->
+<div class="absolute -bottom-10 -right-10 z-20 opacity-20 pointer-events-none transform rotate-12">
+<span class="material-symbols-outlined font-hero-xl text-[120px] text-surface-tint" style="font-variation-settings: 'FILL' 1;">watch</span>
+</div>
+<!-- Note: BottomNavBar is suppressed due to 'Linear/Transactional' or 'Presentation' intent rule for this specific frame. -->
+</body></html>

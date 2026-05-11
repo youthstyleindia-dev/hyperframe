@@ -1,0 +1,22 @@
+<template>
+  <div id="scene8_reveal" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="purple-solution"></div>
+    <div class="flex-col" style="align-items: center; width: 100%; text-align: center; position: relative; z-index: 110;">
+      <div class="serif-text" style="color: white; margin-bottom: 20px;">Here is the fix:</div>
+      <div class="hero-word" style="color: white; font-size: 160px; text-transform: uppercase;">the fix.</div>
+      <div class="serif-text" style="color: white; opacity: 0.8; margin-top: 40px;">use three modifiers.</div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene8_reveal'] = tl;
+
+    tl.to('.purple-solution', { opacity: 1, duration: 0.4, ease: "power2.inOut" })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.6, stagger: 0.4 })
+      .from('.hero-word', { scale: 0.5, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.4);
+  })();
+</script>

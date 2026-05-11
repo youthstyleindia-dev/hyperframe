@@ -1,0 +1,47 @@
+<template id="scene4-problem-proof-template">
+  <div
+    data-composition-id="scene4-problem-proof"
+    data-start="10" data-width="1080" data-height="1920" data-duration="4"
+  >
+    <div class="s4-layout">
+      <div class="s4-stack">
+        <div class="error-card" id="err-1">
+          <span class="label">GENERIC</span>
+          <span class="x">❌</span>
+        </div>
+        <div class="error-card" id="err-2">
+          <span class="label">BORING</span>
+          <span class="x">❌</span>
+        </div>
+        <div class="error-card" id="err-3">
+          <span class="label">OBVIOUSLY AI</span>
+          <span class="x">❌</span>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene4-problem-proof"] { position: absolute; inset: 0; }
+      .s4-layout { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 120px; }
+      .s4-stack { display: flex; flex-direction: column; gap: 40px; }
+      .error-card { width: 500px; background: #151515; padding: 40px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-premium); opacity: 0; }
+      .error-card .label { font-family: var(--font-display); font-weight: 900; font-size: 45px; color: #fff; letter-spacing: 2px; }
+      .error-card .x { color: var(--accent-error); font-size: 55px; }
+      #err-1 { transform: rotate(-2deg); }
+      #err-2 { transform: rotate(1.5deg); }
+      #err-3 { transform: rotate(-1deg); }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#err-1', { x: 100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 1.5);
+        tl.fromTo('#err-2', { x: 100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 2.5);
+        tl.fromTo('#err-3', { x: 100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 3.5);
+        tl.set({}, {}, 4);
+        window.__timelines['scene4-problem-proof'] = tl;
+      })();
+    </script>
+  </div>
+</template>

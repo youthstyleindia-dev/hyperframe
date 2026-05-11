@@ -1,0 +1,17 @@
+<template id="scene5_flip_template">
+  <div data-composition-id="scene5_flip" data-start="15" data-duration="2">
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:100px;">
+      <div style="font-family:var(--font-display);font-weight:900;font-size:280px;color:var(--accent-problem);line-height:0.8;" id="you_txt">YOU.</div>
+      <div style="font-family:var(--font-display);font-size:55px;color:#fff;">IT IS</div>
+    </div>
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#you_txt', { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 0.2);
+        tl.set({}, {}, 2);
+        window.__timelines['scene5_flip'] = tl;
+      })();
+    </script>
+  </div>
+</template>

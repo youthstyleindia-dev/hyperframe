@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomelli - Google Labs</title>
+    <link rel="stylesheet" href="style_pomelli.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Outfit', sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="85" data-width="1080" data-height="1350">
+      
+      <!-- Background / Atmosphere -->
+      <div id="atmosphere" class="depth-layer"></div>
+      
+      <!-- POMELLI SCENES -->
+      <div class="scene-layer" data-composition-id="scene1_intro" data-composition-src="compositions/pomelli/scene1_intro.html" data-start="0" data-duration="5.5"></div>
+      <div class="scene-layer" data-composition-id="scene2_dna" data-composition-src="compositions/pomelli/scene2_dna.html" data-start="5.5" data-duration="16.5"></div>
+      <div class="scene-layer" data-composition-id="scene3_generator" data-composition-src="compositions/pomelli/scene3_generator.html" data-start="22" data-duration="13"></div>
+      <div class="scene-layer" data-composition-id="scene4_assets" data-composition-src="compositions/pomelli/scene4_assets.html" data-start="35" data-duration="6"></div>
+      <div class="scene-layer" data-composition-id="scene5_photoshoot" data-composition-src="compositions/pomelli/scene5_photoshoot.html" data-start="41" data-duration="12"></div>
+      <div class="scene-layer" data-composition-id="scene6_animate" data-composition-src="compositions/pomelli/scene6_animate.html" data-start="53" data-duration="12"></div>
+      <div class="scene-layer" data-composition-id="scene7_free" data-composition-src="compositions/pomelli/scene7_free.html" data-start="105" data-duration="12" style="display: none;"></div> <!-- Corrected start time below -->
+      
+      <!-- Adjusted timings based on storyboard -->
+      <!-- 
+      0:00-0:05 Intro (5s)
+      0:06-0:16 Website URL (11s) -> Wait, 0:06-0:16 is "Step 1"
+      0:17-0:21 DNA Locked (5s)
+      0:22-0:27 Describe (6s)
+      0:28-0:34 Tailored Ideas (7s)
+      0:35-0:40 Download (6s)
+      0:41-0:52 Photoshoot (12s)
+      0:53-0:58 Animate (6s)
+      0:59-1:04 Veo 3.1 (6s)
+      1:05-1:16 Free + Countries (12s)
+      1:17-END CTA
+      -->
+
+      <!-- Re-mapping to avoid overlaps and follow storyboard exactly -->
+      <div class="scene-layer" data-composition-id="scene1_intro" data-composition-src="compositions/pomelli/scene1_intro.html" data-start="0" data-duration="5.5"></div>
+      <div class="scene-layer" data-composition-id="scene2_dna" data-composition-src="compositions/pomelli/scene2_dna.html" data-start="5.5" data-duration="16.5"></div>
+      <div class="scene-layer" data-composition-id="scene3_generator" data-composition-src="compositions/pomelli/scene3_generator.html" data-start="22" data-duration="13"></div>
+      <div class="scene-layer" data-composition-id="scene4_assets" data-composition-src="compositions/pomelli/scene4_assets.html" data-start="35" data-duration="6"></div>
+      <div class="scene-layer" data-composition-id="scene5_photoshoot" data-composition-src="compositions/pomelli/scene5_photoshoot.html" data-start="41" data-duration="12"></div>
+      <div class="scene-layer" data-composition-id="scene6_animate" data-composition-src="compositions/pomelli/scene6_animate.html" data-start="53" data-duration="12"></div>
+      <div class="scene-layer" data-composition-id="scene7_free" data-composition-src="compositions/pomelli/scene7_free.html" data-start="65" data-duration="12"></div>
+      <div class="scene-layer" data-composition-id="scene8_cta" data-composition-src="compositions/pomelli/scene8_cta.html" data-start="77" data-duration="8"></div>
+
+      <div id="flash" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; pointer-events: none; z-index: 1000;"></div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/TextPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/CustomEase.min.js"></script>
+    <script src="app_pomelli.js"></script>
+  </body>
+</html>

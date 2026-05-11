@@ -1,0 +1,45 @@
+<template>
+  <div id="scene2_trans" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div id="logo-container" style="position: relative; width: 400px; height: 400px;">
+      <!-- Neon Rings -->
+      <div class="neon-ring" style="position: absolute; inset: 0; border: 2px solid var(--neon-cyan); border-radius: 50%; box-shadow: 0 0 30px var(--neon-cyan); opacity: 0; transform: scale(0);"></div>
+      <div class="neon-ring" style="position: absolute; inset: -20px; border: 1px solid var(--neon-pink); border-radius: 50%; box-shadow: 0 0 20px var(--neon-pink); opacity: 0; transform: scale(0);"></div>
+      
+      <!-- Rapid Tool Names -->
+      <div id="tool-name" class="hero-text" style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font-size: 80px; text-align: center;">
+        KLING
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene2_trans'] = tl;
+
+    tl.to('#scene2_trans', { opacity: 1, duration: 0.1 });
+    
+    tl.to('.neon-ring', {
+      opacity: 1,
+      scale: 1.2,
+      stagger: 0.1,
+      duration: 0.5,
+      ease: 'back.out(2)'
+    });
+
+    const tools = ["KLING", "RUNWAY", "PIKA", "LUMA", "VEO", "SEEDANCE"];
+    tools.forEach((tool, i) => {
+      tl.set('#tool-name', { textContent: tool }, i * 0.4);
+      tl.fromTo('#tool-name', 
+        { scale: 0.5, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.2, ease: 'power2.out' },
+        i * 0.4
+      );
+      tl.to('#tool-name', { scale: 1.5, opacity: 0, duration: 0.2, ease: 'power2.in' }, (i * 0.4) + 0.3);
+    });
+
+    tl.to('#scene2_trans', { opacity: 0, duration: 0.3 }, 2.7);
+  })();
+</script>

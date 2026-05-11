@@ -1,0 +1,40 @@
+<template>
+  <div id="scene4_problem2" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">FLAWED</div>
+    <div class="flex-col" style="align-items: center; width: 100%; gap: 40px;">
+      <div class="serif-text">...and what they get back is</div>
+      
+      <div class="flex-col" style="gap: 20px; width: 100%; align-items: center;">
+        <div class="output-card" id="card-generic">
+          <div class="label-text" style="color: white;">GENERIC</div>
+          <div class="red-x">✕</div>
+        </div>
+        <div class="output-card" id="card-boring">
+          <div class="label-text" style="color: white;">BORING</div>
+          <div class="red-x">✕</div>
+        </div>
+        <div class="output-card" id="card-obviously">
+          <div class="label-text" style="color: white;">OBVIOUSLY AI</div>
+          <div class="red-x">✕</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene4_problem2'] = tl;
+
+    tl.from('#scene4_problem2', { opacity: 0, duration: 0.5 })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.output-card', { 
+        x: -50, opacity: 0, duration: 0.6, stagger: 0.3, ease: "back.out(1.2)" 
+      }, "-=0.2")
+      .from('.red-x', { 
+        scale: 2, opacity: 0, duration: 0.4, stagger: 0.3, ease: "bounce.out" 
+      }, "-=0.9");
+  })();
+</script>

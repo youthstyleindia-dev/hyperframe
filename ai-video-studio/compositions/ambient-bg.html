@@ -1,0 +1,42 @@
+<template id="ambient-bg-template">
+  <div
+    data-composition-id="ambient-bg"
+    data-start="0" data-width="1080" data-height="1920" data-duration="40"
+  >
+    <div class="elite-bg" id="bg-fill"></div>
+    <div class="vignette"></div>
+
+    <style>
+      [data-composition-id="ambient-bg"] {
+        position: absolute; inset: 0;
+        overflow: hidden;
+      }
+      .elite-bg {
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 40%, #15151A 0%, #050508 100%);
+      }
+      .vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,0.8) 100%);
+      }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        const fill = document.querySelector('#bg-fill');
+        
+        // Elite Color Drift: Transition to Solution Mode
+        tl.to(fill, { 
+          background: 'radial-gradient(circle at 50% 40%, #1A152A 0%, #050508 100%)', 
+          duration: 1.2, 
+          ease: "power2.inOut" 
+        }, 22);
+
+        tl.set({}, {}, 40);
+        window.__timelines['ambient-bg'] = tl;
+      })();
+    </script>
+  </div>
+</template>

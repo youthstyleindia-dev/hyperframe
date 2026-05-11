@@ -1,0 +1,65 @@
+<template id="scene3-problem-setup-template">
+  <div
+    data-composition-id="scene3-problem-setup"
+    data-start="7" data-width="1080" data-height="1920" data-duration="3"
+  >
+    <div class="s3-layout">
+      <div class="s3-card" id="s3-card">
+        <div class="card-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="user-id">PROMPT_ENGINE_V1</span>
+        </div>
+        <div class="card-body">
+          <div class="typing-line" id="s3-line-1">"write me a caption</div>
+          <div class="typing-line" id="s3-line-2">about productivity"</div>
+          <div class="cursor" id="s3-cursor"></div>
+        </div>
+        <div class="card-footer">
+          <span class="brand">MODIFIER STUDIO</span>
+        </div>
+      </div>
+      <svg class="s3-arrow" viewBox="0 0 200 100">
+        <path id="s3-arrow-path" d="M10 50 Q100 0 180 80" fill="none" stroke="var(--accent-problem)" stroke-width="4" stroke-linecap="round" />
+        <path id="s3-arrow-head" d="M170 70 L180 80 L165 85" fill="none" stroke="var(--accent-problem)" stroke-width="4" />
+      </svg>
+    </div>
+
+    <style>
+      [data-composition-id="scene3-problem-setup"] { position: absolute; inset: 0; }
+      .s3-layout { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 80px; }
+      .s3-card { width: 550px; background: #FFF9E6; border-radius: 12px; box-shadow: var(--shadow-premium); transform: rotate(-2deg); opacity: 0; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); }
+      .card-header { background: #F0EDE1; padding: 15px; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); }
+      .dots { display: flex; gap: 8px; }
+      .dots span { width: 10px; height: 10px; border-radius: 50%; background: #D1CDBC; }
+      .user-id { font-family: var(--font-body); font-weight: 700; font-size: 16px; color: #8C8877; }
+      .card-body { padding: 40px; position: relative; }
+      .typing-line { font-family: var(--font-script); font-size: 50px; color: #333; margin-bottom: 10px; opacity: 0; }
+      .cursor { position: absolute; bottom: 45px; left: 40px; width: 3px; height: 50px; background: #333; opacity: 0; }
+      .card-footer { background: #F0EDE1; padding: 10px 15px; text-align: right; }
+      .brand { font-size: 14px; font-weight: 900; color: #B2AD99; letter-spacing: 2px; }
+      .s3-arrow { position: absolute; bottom: 350px; right: 550px; width: 250px; transform: rotate(-20deg); }
+      #s3-arrow-path, #s3-arrow-head { stroke-dasharray: 500; stroke-dashoffset: 500; }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#s3-card', { x: 100, opacity: 0, rotate: 5 }, { x: 0, opacity: 1, rotate: -2, duration: 0.6, ease: "power2.out" }, 0.2);
+        tl.to('#s3-arrow-path', { stroke-dashoffset: 0, duration: 0.5 }, 0.5);
+        tl.to('#s3-arrow-head', { stroke-dashoffset: 0, duration: 0.3 }, 0.8);
+        tl.to('#s3-cursor', { opacity: 1, duration: 0.1 }, 0.8);
+        tl.to('#s3-line-1', { opacity: 1, duration: 0.2 }, 1.0);
+        tl.to('#s3-cursor', { x: 400, duration: 0.4, ease: "power1.inOut" }, 1.0);
+        tl.to('#s3-line-2', { opacity: 1, duration: 0.2 }, 1.6);
+        tl.to('#s3-cursor', { x: 350, y: 60, duration: 0.4 }, 1.6);
+        
+        // Finite repeat (4 times)
+        tl.to('#s3-cursor', { opacity: 0, duration: 0.1, repeat: 3, yoyo: true }, 2.0);
+
+        tl.set({}, {}, 3);
+        window.__timelines['scene3-problem-setup'] = tl;
+      })();
+    </script>
+  </div>
+</template>

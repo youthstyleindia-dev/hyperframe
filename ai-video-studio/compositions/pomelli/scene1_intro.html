@@ -1,0 +1,30 @@
+<template>
+  <div id="scene1-container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: white;">
+    <div id="logo-wrapper" style="opacity: 0; transform: translateY(0);">
+      <img src="assets/google_labs_logo.png" style="width: 300px; height: auto;">
+    </div>
+    
+    <h1 id="pomelli-text" style="opacity: 0; transform: scale(0.5); margin-top: 40px; color: black; font-weight: 700;">POMELLI</h1>
+    
+    <div id="deepmind-wrapper" style="opacity: 0; transform: translateY(20px); margin-top: 20px;">
+      <img src="assets/deepmind_badge.png" style="width: 150px; height: auto;">
+    </div>
+
+    <div class="text-overlay">
+      <p style="color: var(--google-blue); font-weight: 600;">Google just gave small businesses a free marketing team.</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene1_intro'] = tl;
+
+      tl.to('#logo-wrapper', { opacity: 1, duration: 1, ease: "power2.inOut" }, 0.5)
+        .to('#logo-wrapper', { y: -50, duration: 1, ease: "power2.inOut" }, 2)
+        .to('#pomelli-text', { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 3)
+        .to('#deepmind-wrapper', { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 3.5);
+    })();
+  </script>
+</template>

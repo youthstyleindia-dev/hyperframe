@@ -1,0 +1,60 @@
+<template id="scene7-agitate-else-template">
+  <div
+    data-composition-id="scene7-agitate-else"
+    data-start="19" data-width="1080" data-height="1920" data-duration="2"
+  >
+    <div class="s7-layout">
+      <!-- Elite Metaphor: Crowd of identical silhouettes -->
+      <div class="s7-caption">
+        <div class="line white">it sounds like</div>
+        <div class="line highlight-yellow kinetic-text" id="s7-else">EVERYONE ELSE.</div>
+      </div>
+      
+      <div class="s7-crowd" id="s7-crowd">
+        <div class="silhouette">👤</div>
+        <div class="silhouette">👤</div>
+        <div class="silhouette">👤</div>
+        <div class="silhouette highlight">👤</div>
+        <div class="silhouette">👤</div>
+        <div class="silhouette">👤</div>
+        <div class="silhouette">👤</div>
+      </div>
+      
+      <div class="s7-label" id="s7-label">YOU = GHOST</div>
+    </div>
+
+    <style>
+      [data-composition-id="scene7-agitate-else"] { position: absolute; inset: 0; }
+      .s7-layout { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 250px; }
+      .s7-caption { text-align: center; margin-bottom: 150px; }
+      .s7-caption .line { font-family: var(--font-display); font-size: 50px; }
+      #s7-else { font-size: 100px; }
+      
+      .s7-crowd { display: flex; gap: 15px; justify-content: center; opacity: 0; }
+      .silhouette { font-size: 110px; color: #333; }
+      .highlight { color: #555; }
+      
+      .s7-label { 
+        font-family: var(--font-script); font-size: 40px; color: #fff; 
+        opacity: 0; margin-top: 40px; 
+      }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        
+        tl.to('#s7-crowd', { opacity: 1, y: -20, duration: 0.5 }, 0.2);
+        tl.to('#s7-else', { opacity: 0.5, scale: 0.9, duration: 1.0, ease: "sine.inOut" }, 0.8);
+        tl.to('#s7-label', { opacity: 0.6, duration: 0.4 }, 1.0);
+        
+        tl.to('.highlight', { color: '#fff', duration: 0.2, repeat: 1, yoyo: true }, 0.5);
+        tl.to('.highlight', { color: '#333', duration: 0.5 }, 1.0);
+
+        tl.set({}, {}, 2);
+        window.__timelines['scene7-agitate-else'] = tl;
+      })();
+    </script>
+  </div>
+</template>

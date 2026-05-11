@@ -1,0 +1,39 @@
+<template>
+  <div id="scene4-container" style="position: relative; width: 100%; height: 100%; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+    
+    <div id="assets-grid" style="display: flex; align-items: flex-end; gap: 30px;">
+      <div id="phone-mock" style="width: 200px; transform: translateY(500px);">
+        <img src="assets/platform_assets.png" style="width: 100%; clip-path: inset(0 66% 0 0); border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <p style="text-align: center; margin-top: 10px; font-weight: 600;">Instagram</p>
+      </div>
+      <div id="tablet-mock" style="width: 350px; transform: translateY(500px);">
+        <img src="assets/platform_assets.png" style="width: 100%; clip-path: inset(0 33% 0 33%); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <p style="text-align: center; margin-top: 10px; font-weight: 600;">Facebook</p>
+      </div>
+      <div id="desktop-mock" style="width: 450px; transform: translateY(500px);">
+        <img src="assets/platform_assets.png" style="width: 100%; clip-path: inset(0 0 0 66%); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <p style="text-align: center; margin-top: 10px; font-weight: 600;">Google Ads</p>
+      </div>
+    </div>
+
+    <div class="text-overlay">
+      <div id="step3-label" class="step-label" style="opacity: 0;">STEP 3: DOWNLOAD</div>
+      <p id="ready-caption" style="opacity: 0; color: var(--google-green);">Ready for every platform.</p>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene4_assets'] = tl;
+
+      tl.to('#step3-label', { opacity: 1, duration: 0.5 }, 0.5)
+        .to('#phone-mock', { y: 0, duration: 0.8, ease: "back.out(1.2)" }, 1)
+        .to('#tablet-mock', { y: 0, duration: 0.8, ease: "back.out(1.2)" }, 1.2)
+        .to('#desktop-mock', { y: 0, duration: 0.8, ease: "back.out(1.2)" }, 1.4)
+        .to('#ready-caption', { opacity: 1, duration: 0.5 }, 2);
+    })();
+  </script>
+</template>

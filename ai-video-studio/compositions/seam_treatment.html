@@ -1,0 +1,13 @@
+<template id="seam_treatment_template">
+  <div data-composition-id="seam_treatment" data-start="0" data-duration="40">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 30%);"></div>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.set({}, {}, 40);
+        window.__timelines['seam_treatment'] = tl;
+      })();
+    </script>
+  </div>
+</template>

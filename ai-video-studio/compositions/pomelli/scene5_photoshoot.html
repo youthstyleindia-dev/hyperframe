@@ -1,0 +1,40 @@
+<template>
+  <div id="scene5-container" style="position: relative; width: 100%; height: 100%; background: white; overflow: hidden;">
+    
+    <div id="photoshoot-split" style="display: flex; width: 100%; height: 100%;">
+      <div id="before-side" style="flex: 1; position: relative; overflow: hidden;">
+        <img src="assets/photoshoot.png" style="height: 100%; position: absolute; left: 0; transform: scale(1.1);">
+        <div class="label" style="position: absolute; top: 40px; left: 40px; background: rgba(0,0,0,0.5); color: white; padding: 10px 20px; border-radius: 8px;">BEFORE</div>
+      </div>
+      <div id="after-side" style="flex: 1; position: relative; overflow: hidden; border-left: 4px solid white;">
+        <img src="assets/photoshoot.png" style="height: 100%; position: absolute; right: 0; transform: scale(1.1);">
+        <div class="label" style="position: absolute; top: 40px; right: 40px; background: var(--google-red); color: white; padding: 10px 20px; border-radius: 8px;">AFTER</div>
+      </div>
+    </div>
+
+    <div id="nano-banana" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); background: var(--google-yellow); padding: 20px 40px; border-radius: 50px; font-weight: 700; font-size: 32px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); z-index: 50;">
+      NANO BANANA AI
+    </div>
+
+    <div class="text-overlay">
+      <div id="photoshoot-label" class="step-label" style="opacity: 0; color: var(--google-red);">PHOTOSHOOT</div>
+      <p id="banana-caption" style="opacity: 0;">Phone photo to studio shot.</p>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene5_photoshoot'] = tl;
+
+      tl.from('#before-side', { x: -1080, duration: 1, ease: "power2.out" }, 0.5)
+        .from('#after-side', { x: 1080, duration: 1, ease: "power2.out" }, 0.7)
+        .to('#photoshoot-label', { opacity: 1, duration: 0.5 }, 1.5)
+        .to('#nano-banana', { scale: 1, duration: 0.6, ease: "back.out(1.7)" }, 3)
+        .to('#nano-banana', { rotation: 5, repeat: 5, yoyo: true, duration: 0.1 }, 3.6)
+        .to('#banana-caption', { opacity: 1, duration: 0.5 }, 4);
+    })();
+  </script>
+</template>

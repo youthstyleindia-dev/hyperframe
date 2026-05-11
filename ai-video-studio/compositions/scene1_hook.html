@@ -1,0 +1,31 @@
+<template>
+  <div id="scene1_hook" class="scene-layer">
+    <div class="ghost-bg-text">ROBOTIC</div>
+    
+    <div style="margin-top: 100px;">
+      <div class="headline-text" style="color: var(--text-white); font-size: 100px; line-height: 1;">AI CONTENT</div>
+      <div class="hero-word" style="color: var(--accent-yellow); margin-top: -10px;">ROBOTIC</div>
+    </div>
+
+    <!-- Antigravity AI Brain Icon -->
+    <div class="antigravity-float glow-blue" style="position: absolute; right: 150px; top: 200px; width: 120px; height: 120px;">
+      <svg viewBox="0 0 24 24" fill="var(--accent-blue)" style="width: 100%; height: 100%;">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"/>
+        <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" opacity=".3"/>
+      </svg>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene1_hook'] = tl;
+
+    tl.from('#scene1_hook', { opacity: 0, duration: 0.1 })
+      .from('.headline-text', { x: -100, opacity: 0, duration: 0.4, ease: "expo.out" }, 0)
+      .from('.hero-word', { scale: 1.2, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 0.2)
+      .from('.ghost-bg-text', { scale: 1.5, opacity: 0, duration: 1, ease: "power2.out" }, 0);
+  })();
+</script>

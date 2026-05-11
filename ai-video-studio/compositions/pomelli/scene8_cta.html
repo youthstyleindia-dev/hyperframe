@@ -1,0 +1,48 @@
+<template>
+  <div id="scene8-container" style="position: relative; width: 100%; height: 100%; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+    
+    <!-- Comparison Cards -->
+    <div id="comparison-zone" style="display: flex; flex-direction: column; gap: 20px; z-index: 20;">
+      <div class="strike-card" style="width: 600px; padding: 30px; background: #f8f9fa; border-radius: 16px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; position: relative;">
+        <span style="font-size: 32px; font-weight: 600;">DESIGNER</span>
+        <span style="font-size: 40px; color: var(--google-red);">✕</span>
+      </div>
+      <div class="strike-card" style="width: 600px; padding: 30px; background: #f8f9fa; border-radius: 16px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; position: relative;">
+        <span style="font-size: 32px; font-weight: 600;">AGENCY</span>
+        <span style="font-size: 40px; color: var(--google-red);">✕</span>
+      </div>
+      <div class="strike-card" style="width: 600px; padding: 30px; background: #f8f9fa; border-radius: 16px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; position: relative;">
+        <span style="font-size: 32px; font-weight: 600;">BUDGET</span>
+        <span style="font-size: 40px; color: var(--google-red);">✕</span>
+      </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div id="final-cta" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; z-index: 30; background: white;">
+      <img src="assets/google_labs_logo.png" style="width: 250px; position: absolute; bottom: 100px; left: 100px;">
+      <h1 style="font-size: 100px; margin-bottom: 20px;">POMELLI</h1>
+      <p style="font-size: 36px; color: var(--google-blue); font-weight: 700; margin-bottom: 60px;">labs.google.com/pomelli</p>
+      <div id="cta-button" class="google-button" style="font-size: 32px; padding: 25px 80px;">TRY IT FREE</div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene8_cta'] = tl;
+
+      tl.from('.strike-card', { x: -100, opacity: 0, duration: 0.6, stagger: 0.3, ease: "back.out" }, 0.5)
+        .to('.strike-card span:last-child', { scale: 1.5, repeat: 1, yoyo: true, duration: 0.2 }, 2)
+        
+        // Final Resolve
+        .to('#comparison-zone', { scale: 0, opacity: 0, duration: 0.8, ease: "power3.in" }, 4)
+        .to('#final-cta', { opacity: 1, duration: 1 }, 4.5)
+        .from('#final-cta h1', { y: 50, opacity: 0, duration: 0.8, ease: "back.out" }, 4.8)
+        .from('#final-cta p', { y: 30, opacity: 0, duration: 0.8, ease: "back.out" }, 5)
+        .from('#cta-button', { scale: 0, duration: 0.6, ease: "back.out(1.7)" }, 5.5)
+        .to('#cta-button', { scale: 1.05, repeat: -1, yoyo: true, duration: 0.8, ease: "sine.inOut" }, 6.1);
+    })();
+  </script>
+</template>

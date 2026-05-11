@@ -1,0 +1,24 @@
+<template>
+  <div id="scene5_agitate1" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">YOU</div>
+    <div class="pocket-watch watch-tl" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6zdPWYXy-6quR93glJ00nRNvROYH0EeP_J1nBYEKBBlbTNfsw15X8JQDTLGthi3GrMGGlFnCHOQ73uF3jGLwmyrXsw8E2Ro-bg-C6W7Fk0N_gyFtfWkhL_HK1ZoK9ED5BKrZjjktGztGzq7JZLjiuSFsxcpvqN1dADOzjnRVoh7wK1OWDmuT0bkkPcE_kRtRSYJ64H8WOZmeSeIYQKEF3RYbcFrl0gxrsNuAoDpzxkzqJAhZ8bqVIw8eP1LZmsqsruevRVONRXekP'); opacity: 0.2;"></div>
+    
+    <div class="flex-col" style="align-items: center; width: 100%; text-align: center;">
+      <div class="serif-text" style="max-width: 600px; margin-bottom: 20px;">The problem is not the AI, it is</div>
+      <div class="hero-word" style="font-size: 200px; color: #ba1a1a;">you,</div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene5_agitate1'] = tl;
+
+    tl.from('#scene5_agitate1', { opacity: 0, duration: 0.5 })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.hero-word', { scale: 0.8, opacity: 0, duration: 1, ease: "expo.out" }, "-=0.3")
+      .to('.ghost-bg-text', { opacity: 0.1, duration: 1 }, "-=1");
+  })();
+</script>

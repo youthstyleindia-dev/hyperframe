@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your AI content looks robotic.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&amp;family=Newsreader:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#11002d",
+                        "surface": "#fcf9f2",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed-dim": "#dfc38b",
+                        "secondary-fixed": "#fcdfa5",
+                        "primary-fixed": "#e5e2e1",
+                        "outline": "#747878",
+                        "secondary-container": "#f9dca2",
+                        "tertiary-fixed": "#ecdcff",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container": "#f1eee7",
+                        "secondary": "#705c2d",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#898888",
+                        "background": "#fcf9f2",
+                        "surface-container-high": "#ebe8e1",
+                        "surface-container-low": "#f6f3ec",
+                        "on-secondary-fixed-variant": "#574418",
+                        "on-surface": "#1c1c18",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#2c0f55",
+                        "on-primary-fixed-variant": "#474746",
+                        "primary-container": "#212121",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#977bc5",
+                        "primary": "#0a0a0a",
+                        "outline-variant": "#c4c7c7",
+                        "tertiary-fixed-dim": "#d5baff",
+                        "surface-container-highest": "#e5e2db",
+                        "on-background": "#1c1c18",
+                        "on-secondary-container": "#756031",
+                        "inverse-on-surface": "#f3f0e9",
+                        "on-tertiary-fixed-variant": "#53397d",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-tertiary-fixed": "#26074f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dcdad3",
+                        "surface-bright": "#fcf9f2",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e5e2db",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#31312c",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "stack-sm": "8px",
+                        "safe-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "serif-sub": ["Newsreader"],
+                        "hero-lg": ["Epilogue"],
+                        "label-caps": ["Epilogue"],
+                        "hero-xl": ["Epilogue"],
+                        "body-reg": ["Newsreader"],
+                        "background-ghost": ["Epilogue"]
+                    },
+                    "fontSize": {
+                        "serif-sub": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "hero-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "hero-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-reg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "background-ghost": ["120px", { "lineHeight": "110px", "fontWeight": "900" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>body {
+    background-color: theme("colors.background");
+    color: theme("colors.on-background");
+    background-image: radial-gradient(circle at top right, rgba(255, 255, 255, 0.8) 0%, transparent 60%), url("data:image/svg+xml;utf8,<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><filter id=\"noiseFilter\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" stitchTiles=\"stitch\"/></filter><rect width=\"100%\" height=\"100%\" filter=\"url(%23noiseFilter)\" opacity=\"0.05\"/></svg>");
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative
+    }
+.ghost-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    color: theme("colors.surface-container-highest");
+    opacity: 0.3;
+    pointer-events: none;
+    text-align: center;
+    width: 100%
+    }
+.content-layer {
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: theme("spacing.safe-margin")
+    }
+.watch-corner-tl {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 150px;
+    height: 150px;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuD6zdPWYXy-6quR93glJ00nRNvROYH0EeP_J1nBYEKBBlbTNfsw15X8JQDTLGthi3GrMGGlFnCHOQ73uF3jGLwmyrXsw8E2Ro-bg-C6W7Fk0N_gyFtfWkhL_HK1ZoK9ED5BKrZjjktGztGzq7JZLjiuSFsxcpvqN1dADOzjnRVoh7wK1OWDmuT0bkkPcE_kRtRSYJ64H8WOZmeSeIYQKEF3RYbcFrl0gxrsNuAoDpzxkzqJAhZ8bqVIw8eP1LZmsqsruevRVONRXekP);
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    opacity: 0.8;
+    filter: grayscale(80%) sepia(20%) drop-shadow(10px 10px 20px rgba(0, 0, 0, 0.15));
+    z-index: 5
+    }
+.watch-corner-br {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 200px;
+    height: 200px;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBXxy5GZ2TvBmPR8C30QeCGnWp9oo9HKtsbgE7kbh8SC7c_tmcLwiffDh7i9b1CFl-XQLKuHlyT4Kos_YVnf1nga58Z7_A5jmkvgugnhmOE0pEY1_5zfQ8iOzUP9FP7Q9NaCZh-eELAL8QPnftF04pE5fcaTBS_ubf0gxnmhHnpjm7l6u0s0d0KkI2hbGwQ732GZwcKWxnnDZrr2yzgZEc9mfGCrGy_3SCSpewoDTIyxYsOapPiLAMLkVX_Df1SeJ1z4phferXUaLDY);
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    opacity: 0.6;
+    filter: grayscale(80%) sepia(20%) drop-shadow(-10px -10px 20px rgba(0, 0, 0, 0.1));
+    z-index: 5
+    }
+.soft-shadow {
+    text-shadow: 5px 15px 25px rgba(0, 0, 0, 0.1)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased">
+<!-- Atmospheric Level -->
+<div class="ghost-text font-background-ghost text-background-ghost tracking-tighter uppercase">
+        AI
+    </div>
+<!-- Tactile Assets (Corners) -->
+<div class="watch-corner-tl" data-alt="A macro shot of a vintage, silver pocket watch face, heavily cropped to show only a quarter of its detailed mechanical gears and Roman numerals. The lighting is cinematic, coming softly from the top right, casting long, elegant shadows across the metallic surface. The mood is timeless and sophisticated, fitting a luxury editorial aesthetic. The background is completely transparent to blend into an ivory minimal layout."></div>
+<div class="watch-corner-br" data-alt="An extreme close-up of the back casing of an antique pocket watch, revealing intricate, worn engravings on aged brass. It is partially obscured, suggesting it is resting off-screen. Soft, diffused lighting enhances the texture and depth, casting a gentle, low-opacity falloff shadow. The overall style is moody, textured, and evokes a sense of heritage within a modern, minimalist context."></div>
+<!-- Content Canvas -->
+<div class="content-layer">
+<!-- Header Placeholder (Space for TopAppBar if needed later) -->
+<header class="flex justify-between items-start w-full pt-stack-sm pb-stack-lg">
+<!-- No active navigation shell for this linear storyboard screen -->
+</header>
+<!-- Main Focal Area -->
+<main class="flex-1 flex flex-col justify-end items-center text-center pb-[176px] relative">
+<h2 class="font-serif-sub text-serif-sub text-on-surface mb-stack-sm w-full max-w-sm mx-auto leading-relaxed">
+                Your AI content looks
+            </h2>
+<div class="relative inline-block">
+<h1 class="font-hero-xl text-hero-xl text-primary soft-shadow">
+                    robotic.
+                </h1>
+<!-- Subtle curved line -->
+<svg class="absolute -bottom-4 left-0 w-full h-4 text-secondary-fixed-dim" fill="none" viewbox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 15C50 -5 150 -5 195 15" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+</main>
+<!-- Footer / Page Indicator -->
+<footer class="w-full flex justify-between items-end mt-auto pt-stack-lg">
+<span class="font-label-caps text-label-caps text-outline tracking-widest">
+                01
+            </span>
+<!-- Decorative element to balance the bottom left -->
+<div class="w-8 h-px bg-outline-variant"></div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,27 @@
+<template>
+  <div id="scene7_agitate3" data-composition-id="scene7_agitate3" data-width="1080" data-height="1920" class="flex-col gap-m">
+    <div class="body-text gray">And without your voice, it sounds like</div>
+    <div class="hero-text white">EVERYONE <span class="gray">ELSE.</span></div>
+    
+    <div id="crowd" style="display: flex; gap: 20px; opacity: 0.3; margin-top: 40px;">
+      <svg width="60" height="80" viewBox="0 0 60 80" class="crowd-icon"><circle cx="30" cy="20" r="15" fill="white"/><path d="M5,80 C5,50 55,50 55,80" fill="white"/></svg>
+      <svg width="60" height="80" viewBox="0 0 60 80" class="crowd-icon"><circle cx="30" cy="20" r="15" fill="white"/><path d="M5,80 C5,50 55,50 55,80" fill="white"/></svg>
+      <svg width="60" height="80" viewBox="0 0 60 80" class="crowd-icon"><circle cx="30" cy="20" r="15" fill="white"/><path d="M5,80 C5,50 55,50 55,80" fill="white"/></svg>
+      <svg width="60" height="80" viewBox="0 0 60 80" class="crowd-icon"><circle cx="30" cy="20" r="15" fill="white"/><path d="M5,80 C5,50 55,50 55,80" fill="white"/></svg>
+      <svg width="60" height="80" viewBox="0 0 60 80" class="crowd-icon"><circle cx="30" cy="20" r="15" fill="white"/><path d="M5,80 C5,50 55,50 55,80" fill="white"/></svg>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene7_agitate3'] = tl;
+
+    tl.from('.body-text', { opacity: 0, duration: 0.4 })
+      .from('.hero-text', { y: 20, opacity: 0, duration: 0.4 })
+      .from('.crowd-icon', { y: 50, opacity: 0, stagger: 0.1, duration: 0.5 })
+      .set({}, {}, 2.5);
+  })();
+</script>

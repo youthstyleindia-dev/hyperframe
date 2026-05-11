@@ -1,0 +1,54 @@
+<template>
+  <div id="scene1_hook" class="scene-layer">
+    <div class="flex-col" style="height: 100%; justify-content: center; align-items: center; text-align: center;">
+      <div id="hook-title" class="hero-text">
+        STOP USING<br>
+        <span class="neon-text">BASIC AI</span>
+      </div>
+      <div id="hook-sub" class="sub-text" style="margin-top: 40px; opacity: 0;">
+        VIDEO IS EVOLVING
+      </div>
+    </div>
+
+    <!-- Chrome Overlay for "Hyperframe" side -->
+    <div id="chrome-reveal" style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent); mix-blend-mode: overlay; opacity: 0;"></div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene1_hook'] = tl;
+
+    tl.set('#scene1_hook', { opacity: 1 });
+    
+    tl.from('#hook-title', {
+      scale: 1.5,
+      filter: 'blur(20px)',
+      opacity: 0,
+      duration: 1,
+      ease: 'expo.out'
+    });
+
+    tl.to('#hook-sub', {
+      opacity: 1,
+      y: -20,
+      duration: 0.5,
+      ease: 'power2.out'
+    }, "-=0.5");
+
+    tl.to('#chrome-reveal', {
+      opacity: 1,
+      duration: 1,
+      ease: 'power1.inOut'
+    }, "-=0.2");
+
+    tl.to('#scene1_hook', {
+      opacity: 0,
+      scale: 0.9,
+      duration: 0.5,
+      ease: 'power2.in'
+    }, 2.5);
+  })();
+</script>

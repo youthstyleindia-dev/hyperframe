@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Video Tools Ranking — Elite Edit v3.2</title>
+  <link rel="stylesheet" href="style_part5.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="part5_main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+
+    <!-- ── BACKGROUND FX ── -->
+    <div id="grain-overlay"></div>
+    <div id="vignette"></div>
+    <div id="glow-bg" style="position:absolute; inset:0; background:radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%); pointer-events:none;"></div>
+
+    <!-- ── SUBJECT LAYER (Full Frame) ── -->
+    <div id="face-wrapper">
+      <video id="face-video" src="../video-to-edit/{__part___5,__type____Raw_202605090940.mp4" playsinline muted></video>
+    </div>
+
+    <!-- ── SCENES (Elite Motion Graphic System) ── -->
+    
+    <!-- S1: HOOK (Now with Image) -->
+    <div class="scene-layer" id="s1">
+      <div id="s1-bg-img" style="position:absolute; inset:0; opacity:0;">
+        <img src="assets/part5/s1_hook_overlay.png" style="width:100%; height:100%; object-fit:cover; filter: brightness(0.4) blur(5px);">
+      </div>
+      <div id="s1-main" style="position:absolute; top:350px; left:50%; transform:translateX(-50%); text-align:center; width:100%;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:160px; color:#FFD600; line-height:0.85; text-shadow:0 10px 60px rgba(255,214,0,0.6);">I SPENT $500</div>
+        <div style="font-family:'Inter',sans-serif; font-size:48px; font-weight:900; color:#fff; letter-spacing:6px; margin-top:20px; text-transform:uppercase; text-shadow:0 4px 20px rgba(0,0,0,0.8);">TESTING EVERY AI TOOL</div>
+      </div>
+    </div>
+
+    <!-- S2: TOOL COMPARISON -->
+    <div class="scene-layer" id="s2">
+      <div id="s2-img-wrap" style="position:absolute; top:200px; left:50%; transform:translateX(-50%); width:920px; text-align:center;">
+        <img src="assets/part5/s2_tools_overlay.png" style="width:100%; border-radius:40px; box-shadow:0 30px 100px rgba(0,0,0,0.9); border:2px solid rgba(255,255,255,0.2);">
+      </div>
+    </div>
+
+    <!-- S3: THE WINNER REVEAL -->
+    <div class="scene-layer" id="s3">
+      <div id="s3-winner-img" style="position:absolute; top:420px; left:50%; transform:translateX(-50%); width:950px; text-align:center;">
+         <img src="assets/part5/s3_winner_kling.png" style="width:100%; border-radius:50px; box-shadow:0 0 150px rgba(0,212,255,0.6); border:4px solid #00D4FF;">
+      </div>
+    </div>
+
+    <!-- S4: VIRAL PROOF -->
+    <div class="scene-layer" id="s4">
+      <div id="s4-proof-img" style="position:absolute; top:520px; left:50%; transform:translateX(-50%); width:900px; text-align:center;">
+         <img src="assets/part5/s4_proof_metric.png" style="width:100%; border-radius:40px; box-shadow:0 30px 100px rgba(0,0,0,0.9); border:2px solid rgba(0,212,255,0.4);">
+      </div>
+    </div>
+
+    <!-- S5: CTA -->
+    <div class="scene-layer" id="s5">
+      <div id="s5-cta-img" style="position:absolute; bottom:500px; left:50%; transform:translateX(-50%); width:950px; text-align:center;">
+         <img src="assets/part5/s5_cta_sheet.png" style="width:100%; border-radius:40px; box-shadow:0 40px 120px rgba(255,214,0,0.5); border:4px solid #FFD600;">
+      </div>
+    </div>
+
+    <!-- ── ELITE KINETIC CAPTION LAYER ── -->
+    <div id="captions-layer" style="position:absolute; bottom:200px; width:100%; display:flex; justify-content:center; pointer-events:none; z-index:1000;">
+      <div id="caption-text"></div>
+    </div>
+
+    <audio id="face-audio" src="../video-to-edit/{__part___5,__type____Raw_202605090940.mp4"></audio>
+  </div>
+
+  <script src="app_part5.js"></script>
+</body>
+</html>

@@ -1,0 +1,1598 @@
+WHITE-LABEL VIDEO EFFECTS LIBRARY
+10 Component
+Effects Guide
+shadcn · Tailwind CSS · TypeScript · Hyperframes · Framer Motion
+HandWrittenTitle
+DynamicIslandTOC
+ScrollTiltedGrid
+CurtainToggle
+PrismaHero
+FolderHover
+InfiniteBentoPan
+MaterialDropdown
+ScrollExpansion
+CalendarBento
+Complete integration guide with copy-paste code, Hyperframes prompts & Hyperframes HTML
+Version 1.0 · 2025
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 2
+Table of Contents
+A
+Project Setup — shadcn + Tailwind + TypeScript
+3
+B
+Shared Dependencies
+3
+1
+HandWrittenTitle — SVG path draw + word pull-up
+4
+Props · Integration · Hyperframes prompt · Unsplash assets
+4
+2
+DynamicIslandTOC — scroll spy + progress ring
+6
+Props · Integration · Hyperframes prompt
+6
+3
+ScrollTiltedGrid — editorial image tilt on scroll
+8
+Props · Custom images · Hyperframes prompt
+8
+4
+CurtainThemeToggle — full-page wipe transition
+10
+Variants · Token system · Hyperframes prompt
+10
+5
+PrismaHero — video hero with words pull-up
+12
+Props · Video assets · Hyperframes prompt
+12
+6
+FolderHover — animated folder with paper lift
+14
+Colors · Sizes · Hyperframes prompt
+14
+7
+InfiniteBentoPan — Remotion dashboard pan
+16
+Props · Remotion setup · Hyperframes prompt
+16
+8
+MaterialUIDropdown — ripple + drilldown menu
+18
+Pages · Ripple physics · Hyperframes prompt
+18
+9
+ScrollExpandMedia — scroll-driven media expansion
+20
+Props · Mobile touch · Hyperframes prompt
+20
+10
+CalendarBento — booking calendar bento card
+22
+BentoCard system · Button · Hyperframes prompt
+22
+Z
+Master install command & white-label checklist
+24
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 3
+A
+Project Setup — shadcn + Tailwind + TypeScript
+All 10 effects require a shadcn/ui project with Tailwind CSS and TypeScript. Run the commands below if starting
+from scratch. All components go into /components/ui — shadcn's convention, which ensures @/components/ui
+imports resolve correctly.
+Bootstrap commands
+# 1. Scaffold Next.js project
+npx create-next-app@latest my-app --typescript --tailwind --eslint
+cd my-app
+# 2. Initialise shadcn
+npx shadcn@latest init
+# Choose: New York style, Zinc base color, CSS variables = yes
+# 3. Verify /components/ui exists (shadcn creates it)
+ls components/ui
+# lib/utils.ts must export cn() — shadcn adds this automatically
+Shared Dependencies (install once for all 10 effects)
+Master install — covers all 10 components
+npm install framer-motion motion lucide-react
+npm install @radix-ui/react-dropdown-menu @radix-ui/react-slot
+npm install class-variance-authority
+npm install remotion @remotion/player   # InfiniteBentoPan only
+WHITE-LABEL NOTE: Every component is self-contained. To white-label: (1) remove any
+KokonutUI / Prisma / Designali brand references from component titles, (2) replace
+hard-coded URLs with your own asset URLs, (3) replace booking links (cal.com/aliimam) with
+your own scheduler link.
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 4
+1
+HandWrittenTitle
+Text & Title
+framer-motion
+Animates an SVG path that draws itself around the title text, combined with a staggered word pull-up entrance.
+Perfect for hero sections, podcast intros, and cinematic section dividers. The SVG stroke traces an elliptical loop
+while the title and subtitle fade in with offset delays.
+File path: components/ui/hand-writing-text.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+title
+string
+"Hand Written"
+Main heading text
+subtitle
+string
+"Optional subtitle"
+Secondary line below title
+Integration Steps
+ Copy hand-writing-text.tsx into /components/ui/
+ 
+ Run: npm install framer-motion
+ 
+ Import: import { HandWrittenTitle } from "@/components/ui/hand-writing-text"
+ 
+ WHITE-LABEL: Replace KokonutUI in the SVG with your own brand name
+ 
+ Customise the SVG path "d" attribute to change the loop shape around your title
+ 
+ Adjust strokeWidth (default 12) for thicker/thinner stroke on different backgrounds
+ 
+Unsplash backgrounds: photo-1534796636912-3b95b3ab5986 (dark abstract),
+photo-1557683316-973673baf926 (dark gradient). Use as <video> src for animated background.
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 5
+components/ui/hand-writing-text.tsx
+"use client";
+import { motion } from "framer-motion";
+interface HandWrittenTitleProps {
+  title?: string;
+  subtitle?: string;
+}
+export function HandWrittenTitle({
+  title = "Hand Written",
+  subtitle = "Optional subtitle",
+}: HandWrittenTitleProps) {
+  const draw = {
+    hidden: { pathLength: 0, opacity: 0 },
+    visible: { pathLength: 1, opacity: 1,
+      transition: { pathLength: { duration: 2.5, ease: [0.43,0.13,0.23,0.96] },
+        opacity: { duration: 0.5 } } },
+  };
+  return (
+    <div className="relative w-full max-w-4xl mx-auto py-24">
+      <div className="absolute inset-0">
+        <motion.svg width="100%" height="100%" viewBox="0 0 1200 600"
+          initial="hidden" animate="visible" className="w-full h-full">
+          <title>YOUR BRAND</title>  {/* WHITE-LABEL: change this */}
+          <motion.path
+            d="M 950 90 C 1250 300, 1050 480, 600 520 C 250 520, 150 480,
+               150 300 C 150 120, 350 80, 600 80 C 850 80, 950 180, 950 180"
+            fill="none" strokeWidth="12" stroke="currentColor"
+            strokeLinecap="round" strokeLinejoin="round" variants={draw}
+            className="text-black dark:text-white opacity-90" />
+        </motion.svg>
+      </div>
+      <div className="relative text-center z-10 flex flex-col items-center">
+        <motion.h1 className="text-4xl md:text-6xl text-black dark:text-white
+          tracking-tighter" initial={{ opacity:0, y:20 }}
+          animate={{ opacity:1, y:0 }} transition={{ delay:0.5, duration:0.8 }}>
+          {title}
+        </motion.h1>
+        {subtitle && (
+          <motion.p className="text-xl text-black/80 dark:text-white/80"
+            initial={{ opacity:0 }} animate={{ opacity:1 }}
+            transition={{ delay:1, duration:0.8 }}>{subtitle}</motion.p>
+        )}
+      </div>
+    </div>
+  );
+}
+export { HandWrittenTitle };
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 6
+Hyperframes HTML composition
+/hyperframes
+Create a 10-second 16:9 handwritten title reveal composition.
+<div id="root" data-composition-id="handwritten-title"
+     data-start="0" data-width="1920" data-height="1080">
+  <!-- Dark gradient background -->
+  <div id="bg" class="clip" data-start="0" data-duration="10"
+       data-track-index="0"
+       style="position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a,#1a1a2e)"/>
+  <!-- SVG loop that draws itself -->
+  <svg id="loop" class="clip" data-start="0" data-duration="9"
+       data-track-index="1" viewBox="0 0 1920 1080"
+       style="position:absolute;inset:0;width:100%;height:100%">
+    <path id="loop-path"
+          d="M 1500 200 C 1900 540, 1700 820, 960 900
+             C 400 900, 200 820, 200 540 C 200 260, 560 160, 960 160
+             C 1360 160, 1500 340, 1500 340"
+          fill="none" stroke="white" stroke-width="8"
+          stroke-linecap="round" opacity="0.6"/>
+  </svg>
+  <h1 id="title" class="clip" data-start="0.5" data-duration="8"
+      data-track-index="2"
+      style="position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);
+             font-size:120px;font-weight:700;color:white;
+             letter-spacing:-0.05em;opacity:0">Your Brand</h1>
+  <p id="sub" class="clip" data-start="1.2" data-duration="7"
+     data-track-index="3"
+     style="position:absolute;top:58%;left:50%;transform:translateX(-50%);
+            font-size:32px;color:rgba(255,255,255,0.7);opacity:0">Tagline here</p>
+</div>
+<script>
+  const tl = gsap.timeline();
+  tl.to("#loop-path", { strokeDasharray: "4000", strokeDashoffset: "4000",
+      duration:0, immediateRender:true })
+    .to("#loop-path", { strokeDashoffset: 0, duration:2.5,
+      ease:"power2.out" })
+    .from("#title", { opacity:0, y:20, duration:0.8,
+      ease:"power2.out" }, 0.5)
+    .from("#sub", { opacity:0, duration:0.8 }, 1.2);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 7
+2
+DynamicIslandTOC
+Navigation Overlay
+motion lucide-react
+A floating pill at the bottom of the screen that shows the currently-active heading and a circular scroll-progress ring.
+Clicking expands into a full table of contents with staggered entrance, backdrop blur overlay, and smooth drilldown.
+Uses DOM scanning with data-toc-* attributes for custom heading registration and data-toc-ignore to skip sections.
+File path: components/ui/dynamic-island-toc.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+selector
+string
+"article h1...h4, .prose h1...h4"
+CSS selector for headings
+children
+ReactNode
+—
+Page content to render
+above the island
+Integration Steps
+ Copy dynamic-island-toc.tsx into /components/ui/
+ 
+ Run: npm install motion lucide-react
+ 
+ Wrap page content: {children}
+ 
+ Headings auto-generate IDs if missing — works with any Markdown renderer
+ 
+ Add data-toc-ignore to any h2 you want excluded (e.g. newsletter signup)
+ 
+ Add data-toc-title='Short Name' on long headings to control TOC display text
+ 
+ Add data-toc and data-toc-depth='2' to non-heading elements (divs, callouts) to register them
+ 
+ WHITE-LABEL: Change 'TABLE OF CONTENTS' label in the expanded header to your brand phrase
+ 
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 8
+components/ui/dynamic-island-toc.tsx
+import { useState, useEffect, ReactNode, useMemo } from "react";
+import { motion, AnimatePresence, Transition } from "motion/react";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
+const islandTransition: Transition = {
+  type:"tween", ease:[0.22,1,0.36,1], duration:0.5 };
+function CircleProgress({ percentage }: { percentage: number }) {
+  const size=24, sw=2.5, r=(size-sw)/2;
+  const circ = 2*Math.PI*r;
+  const offset = circ - (percentage/100)*circ;
+  return (
+    <svg width={size} height={size} className="-rotate-90 shrink-0">
+      <circle cx={size/2} cy={size/2} r={r} fill="none"
+        stroke="var(--muted)" strokeWidth={sw}/>
+      <motion.circle cx={size/2} cy={size/2} r={r} fill="none"
+        stroke="var(--foreground)" strokeWidth={sw}
+        strokeDasharray={circ}
+        animate={{ strokeDashoffset: offset }}
+        transition={{ duration:0.15, ease:"easeOut" }}
+        strokeLinecap="round"/>
+    </svg>
+  );
+}
+// See full source in components/ui/dynamic-island-toc.tsx
+// Key usage:
+export function DynamicIslandTOC({ children, selector }) { ... }
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 9
+Hyperframes HTML composition
+/hyperframes
+Create a 20-second screen recording overlay showing DynamicIslandTOC in action.
+<div id="root" data-composition-id="toc-demo"
+     data-start="0" data-width="1920" data-height="1080">
+  <!-- Simulated article background -->
+  <div id="page" class="clip" data-start="0" data-duration="20"
+       data-track-index="0"
+       style="position:absolute;inset:0;background:#fafaf9;padding:80px 240px">
+    <div style="max-width:680px;margin:0 auto">
+      <h1 style="font-size:48px;font-weight:700;margin-bottom:24px">
+        The Evolution of Web Architecture</h1>
+      <p style="font-size:18px;color:#666;line-height:1.7">Content here...</p>
+    </div>
+  </div>
+  <!-- Dynamic island pill -->
+  <div id="island" class="clip" data-start="1" data-duration="18"
+       data-track-index="10"
+       style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+              background:#1a1a1a;color:white;border-radius:26px;
+              height:52px;width:280px;display:flex;
+              align-items:center;padding:0 16px;gap:12px;
+              box-shadow:0 8px 32px rgba(0,0,0,0.3);opacity:0">
+    <div style="width:8px;height:8px;border-radius:50%;background:white"/>
+    <span style="flex:1;font-size:14px;font-weight:500">Early Days: Static HTML</span>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline();
+  tl.from("#island", { y:50, opacity:0, duration:0.6,
+      ease:"back.out(1.4)" }, 1)
+    .to("#island", { width:340, height:400, borderRadius:24,
+      duration:0.5, ease:"power2.inOut" }, 8)
+    .to("#island", { width:280, height:52, borderRadius:26,
+      duration:0.5, ease:"power2.inOut" }, 12);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 10
+3
+ScrollTiltedGrid
+Image Gallery
+framer-motion
+Pairs of images rise from below tilted forward in perspective, snap into clean focus at viewport center, then tilt
+backward as they exit. Blur, brightness, and contrast animate in sync with scroll progress. Supports infinite loop
+mode via IntersectionObserver. Replace the default Pinterest CDN images with your own Unsplash or production
+assets.
+File path: components/ui/scroll-tilted-grid.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+images
+string[]
+DEFAULT_GRID_IMAGES
+Array of image URLs
+loop
+boolean
+false
+Append more pairs as user
+scrolls to bottom
+aspectRatio
+string
+"3/4"
+CSS aspect-ratio for each
+tile
+maxWidth
+MaxWidthToken
+"lg"
+Tailwind max-w token for
+column width
+gap
+GapToken
+10
+Tailwind gap between tiles
+(4,6,8,10,12,14)
+maxTilt
+number
+70
+Max rotateX degrees at
+entry/exit
+maxBlur
+number
+8
+Max blur px at entry/exit
+Integration Steps
+ Copy scroll-tilted-grid.tsx into /components/ui/
+ 
+ Run: npm install framer-motion
+ 
+ WHITE-LABEL: Replace DEFAULT_GRID_IMAGES array with your own image URLs
+ 
+ Recommended Unsplash images: see asset note below
+ 
+ Usage:
+ 
+ Wrap in a page with overflow-x-hidden to prevent horizontal bleed during tilt
+ 
+ The component requires scroll — do not place inside a div with overflow:hidden
+ 
+Recommended Unsplash portrait images (3:4 ratio): photo-1506905925346-21bda4d32df4
+(mountains), photo-1518173946687-a4c8892bbd9f (forest), photo-1469474968028-56623f02e42e
+(landscape), photo-1447752875215-b2761acb3c5d (trees), photo-1441974231531-c6227db76b6e
+(woods). Append ?w=800&q=80 for optimal load.
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 11
+components/ui/scroll-tilted-grid.tsx
+"use client";
+import { motion, useScroll, useTransform, useMotionTemplate,
+  useReducedMotion, cubicBezier } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+// WHITE-LABEL: Replace with your own image URLs
+export const DEFAULT_GRID_IMAGES: readonly string[] = [
+  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
+  "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=800",
+  "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800",
+  "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800",
+  // ... add more 3:4 portrait images
+];
+export function ScrollTiltedGrid({
+  images = DEFAULT_GRID_IMAGES,
+  loop = false,
+  aspectRatio = "3/4", maxWidth = "lg",
+  gap = 10, perspective = 900,
+  maxTilt = 70, maxBlur = 8,
+  rounded = "0.375rem", className,
+}: ScrollTiltedGridProps = {}) {
+  // ... (full Tile + grid implementation)
+  // See complete source in scroll-tilted-grid.tsx
+}
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 12
+Hyperframes HTML composition
+/hyperframes
+Create a 15-second 16:9 editorial image scroll showcase.
+Motion feel: smooth. Caption tone: Storytelling.
+<div id="root" data-composition-id="scroll-tilt"
+     data-start="0" data-width="1920" data-height="1080">
+  <div id="bg" class="clip" data-start="0" data-duration="15"
+       data-track-index="0"
+       style="position:absolute;inset:0;background:#0a0a0a"/>
+  <!-- Left image tile -->
+  <div id="img-l" class="clip" data-start="0" data-duration="14"
+       data-track-index="1"
+       style="position:absolute;left:15%;top:5%;width:34%;aspect-ratio:3/4;
+              border-radius:12px;overflow:hidden;
+              background-image:url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800);
+              background-size:cover;opacity:0"/>
+  <!-- Right image tile -->
+  <div id="img-r" class="clip" data-start="0.3" data-duration="13"
+       data-track-index="2"
+       style="position:absolute;right:15%;top:5%;width:34%;aspect-ratio:3/4;
+              border-radius:12px;overflow:hidden;
+              background-image:url(https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800);
+              background-size:cover;opacity:0"/>
+</div>
+<script>
+  const tl = gsap.timeline();
+  tl.from("#img-l", { opacity:0, y:"20%", rotateX:30,
+      filter:"blur(8px) brightness(0)", duration:1.2,
+      ease:"power2.out" })
+    .from("#img-r", { opacity:0, y:"20%", rotateX:30,
+      filter:"blur(8px) brightness(0)", duration:1.2,
+      ease:"power2.out" }, 0.3)
+    .to("#img-l", { opacity:0, y:"-20%", rotateX:-25,
+      filter:"blur(6px) brightness(0)", duration:1.2,
+      ease:"power2.in" }, 12)
+    .to("#img-r", { opacity:0, y:"-20%", rotateX:-25,
+      filter:"blur(6px) brightness(0)", duration:1.2,
+      ease:"power2.in" }, 12.3);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 13
+4
+CurtainThemeToggle
+Theme Transition
+(no extra deps)
+Full-screen curtain wipe transition for theme switching. A scaleY clip-path animation falls over the page, the theme
+switches, then the curtain rises. Three variants: 'default' (hanging button on a bar), 'appbar' (full nav bar with
+search + avatar), 'icon' (standalone button only). Syncs with Tailwind dark class on the document root.
+File path: components/ui/curtain-theme-toggle.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+variant
+"default"|"appbar"|"i
+con"
+"default"
+Layout variant
+defaultTheme
+"light"|"dark"
+"light"
+Starting theme
+duration
+number
+550
+Curtain animation ms
+onThemeChange
+(theme)=>void
+—
+Callback after theme switch
+completes
+barHeight
+number
+44 / 60
+Top bar height in px
+Integration Steps
+ Copy curtain-theme-toggle.tsx into /components/ui/
+ 
+ No extra npm install needed — pure React + inline styles
+ 
+ Icon variant:
+ 
+ AppBar variant: wrap layout in
+ 
+ WHITE-LABEL: Edit TOKENS object — replace #f3ede1/#0e0e0e with your brand light/dark bg colors
+ 
+ The curtain uses the NEXT theme's pageBg color — update TOKENS.dark.pageBg and TOKENS.light.pageBg
+ 
+ onThemeChange callback: use to persist theme to localStorage or a cookie
+ 
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 14
+components/ui/curtain-theme-toggle.tsx
+"use client";
+import { useState, useCallback, useRef, useEffect,
+  type ReactNode, type CSSProperties } from "react";
+export type Theme = "light" | "dark";
+// WHITE-LABEL: Update these colors to match your brand
+const TOKENS: Record<Theme, Record<string, string>> = {
+  light: {
+    pageBg: "#f3ede1",   // your light bg
+    pageText: "#1a1a1a",
+    barBg: "#1a1a1a",
+    barText: "#ffffff",
+    btnBg: "#f3ede1",
+    btnText: "#1a1a1a",
+  },
+  dark: {
+    pageBg: "#0e0e0e",   // your dark bg
+    pageText: "#dfd8c6",
+    barBg: "#dfd8c6",
+    barText: "#1a1a1a",
+    btnBg: "#0e0e0e",
+    btnText: "#dfd8c6",
+  },
+};
+const EASING = "cubic-bezier(0.76, 0, 0.24, 1)";
+export function ThemeToggle({ variant="default", defaultTheme="light",
+  duration=550, onThemeChange, children }: ThemeToggleProps) {
+  // Curtain phase: idle -> falling -> rising -> idle
+  // See full source in curtain-theme-toggle.tsx
+}
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 15
+Hyperframes HTML composition
+/hyperframes
+Create a 3-second curtain wipe transition between light and dark scenes.
+Transition energy: high. Ease: cubic-bezier(0.76, 0, 0.24, 1).
+<div id="root" data-composition-id="curtain-wipe"
+     data-start="0" data-width="1920" data-height="1080">
+  <!-- Scene A: light -->
+  <div id="scene-a" class="clip" data-start="0" data-duration="3"
+       data-track-index="0"
+       style="position:absolute;inset:0;background:#f3ede1;
+              display:flex;align-items:center;justify-content:center">
+    <h1 style="font-size:72px;font-weight:700;color:#1a1a1a">Light Mode</h1>
+  </div>
+  <!-- Scene B: dark (hidden until curtain reveals) -->
+  <div id="scene-b" class="clip" data-start="0" data-duration="3"
+       data-track-index="1"
+       style="position:absolute;inset:0;background:#0e0e0e;
+              display:flex;align-items:center;justify-content:center">
+    <h1 style="font-size:72px;font-weight:700;color:#dfd8c6">Dark Mode</h1>
+  </div>
+  <!-- Curtain overlay -->
+  <div id="curtain" data-track-index="99"
+       style="position:absolute;inset:0;background:#0e0e0e;
+              transform-origin:top;transform:scaleY(0)"/>
+</div>
+<script>
+  const EASE = CustomEase.create("curtain","M0,0 C0.76,0 0.24,1 1,1");
+  const tl = gsap.timeline();
+  // Curtain falls at t=1
+  tl.to("#curtain", { scaleY:1, duration:0.55, ease:EASE }, 1)
+  // Swap scenes at t=1.55
+    .set("#scene-a", { display:"none" }, 1.55)
+  // Curtain rises
+    .to("#curtain", { scaleY:0, transformOrigin:"bottom",
+      duration:0.55, ease:EASE }, 1.55);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 16
+5
+PrismaHero
+Video Hero
+framer-motion lucide-react
+Full-screen video hero with a top-center navigation pill, cinematic gradient overlay, noise texture mix-blend, and
+staggered word pull-up title. The WordsPullUp component splits text into individual words and animates each with
+useInView triggering — perfect for above-the-fold impact. Replace the background video src with your own CDN
+URL.
+File path: components/ui/prisma-hero.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+src (video)
+string
+cloudfront URL
+Video source URL —
+REPLACE with your CDN
+navItems
+string[]
+Built-in array
+Top nav link labels
+Integration Steps
+ Copy prisma-hero.tsx into /components/ui/
+ 
+ Run: npm install framer-motion lucide-react
+ 
+ WHITE-LABEL: Replace video src cloudfront URL with your own video asset
+ 
+ WHITE-LABEL: Update navItems array with your site's nav labels
+ 
+ WHITE-LABEL: Change 'Prisma' title text and the description paragraph
+ 
+ WHITE-LABEL: Change 'Join the lab' CTA button text
+ 
+ Noise overlay requires a noise.css class — add to globals.css (see note below)
+ 
+ Color #E1E0CC is the brand off-white — update to your brand color in style props
+ 
+Add .noise-overlay { background-image: url('/noise.svg'); } to globals.css. Generate a
+noise SVG at: https://www.noise.accessories — download as SVG and place in
+/public/noise.svg
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 17
+components/ui/prisma-hero.tsx
+import { motion, useInView } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
+// WHITE-LABEL: Change these nav items
+const navItems = ["Our story","Collective","Workshops","Programs","Inquiries"];
+export const WordsPullUp = ({ text, showAsterisk=false, style, className="" }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  return (
+    <div ref={ref} className={`inline-flex flex-wrap ${className}`} style={style}>
+      {text.split(" ").map((word, i) => (
+        <motion.span key={i}
+          initial={{ y:20, opacity:0 }}
+          animate={isInView ? { y:0, opacity:1 } : {}}
+          transition={{ duration:0.6, delay:i*0.08,
+            ease:[0.16,1,0.3,1] }}
+          style={{ marginRight: i===text.split(" ").length-1 ? 0 : "0.25em" }}>
+          {word}
+        </motion.span>
+      ))}
+    </div>
+  );
+};
+export const PrismaHero = () => (
+  <section className="h-screen w-full">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl md:rounded-[2rem]">
+      {/* WHITE-LABEL: Replace src with your video URL */}
+      <video autoPlay loop muted playsInline
+        className="absolute inset-0 h-full w-full object-cover"
+        src="YOUR_VIDEO_URL_HERE" />
+      <div className="noise-overlay pointer-events-none absolute inset-0
+        opacity-[0.7] mix-blend-overlay" />
+      <div className="pointer-events-none absolute inset-0
+        bg-gradient-to-b from-black/30 via-transparent to-black/60" />
+      {/* ... nav, title, CTA */}
+    </div>
+  </section>
+);
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 18
+Hyperframes HTML composition
+/hyperframes
+Create a 12-second 16:9 video hero with words pull-up title.
+Motion feel: dramatic. Caption tone: Hype.
+<div id="root" data-composition-id="prisma-hero"
+     data-start="0" data-width="1920" data-height="1080">
+  <!-- Background video -->
+  <video id="bg-video" class="clip" data-start="0" data-duration="12"
+         data-track-index="0" muted playsinline
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+         src="YOUR_VIDEO_URL"></video>
+  <!-- Gradient overlay -->
+  <div id="grad" class="clip" data-start="0" data-duration="12"
+       data-track-index="1"
+       style="position:absolute;inset:0;
+              background:linear-gradient(to bottom, rgba(0,0,0,.3) 0%,
+              transparent 50%, rgba(0,0,0,.6) 100%)"/>
+  <!-- Words pull-up: word 1 -->
+  <div id="w1" class="clip" data-start="0.3" data-duration="10"
+       data-track-index="2"
+       style="position:absolute;bottom:120px;left:40px;
+              font-size:220px;font-weight:500;color:#E1E0CC;
+              letter-spacing:-0.07em;opacity:0">Brand</div>
+  <!-- Description -->
+  <p id="desc" class="clip" data-start="0.7" data-duration="10"
+     data-track-index="3"
+     style="position:absolute;bottom:200px;right:80px;max-width:400px;
+            font-size:18px;color:rgba(225,224,204,0.8);line-height:1.4;opacity:0">
+    Your brand description here.
+  </p>
+  <!-- CTA button -->
+  <div id="cta" class="clip" data-start="0.9" data-duration="10"
+       data-track-index="4"
+       style="position:absolute;bottom:140px;right:80px;
+              background:#E1E0CC;color:#1a1a1a;padding:12px 24px 12px 28px;
+              border-radius:9999px;font-size:16px;font-weight:600;
+              display:flex;align-items:center;gap:8px;opacity:0">Join now</div>
+</div>
+<script>
+  const tl = gsap.timeline();
+  tl.from("#w1",   { opacity:0, y:30, duration:0.8,
+      ease:"expo.out" }, 0.3)
+    .from("#desc", { opacity:0, y:20, duration:0.8,
+      ease:"power2.out" }, 0.7)
+    .from("#cta",  { opacity:0, y:20, duration:0.8,
+      ease:"power2.out" }, 0.9);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 19
+6
+FolderHover
+Interactive UI
+framer-motion
+Animated folder component with spring-physics paper lift on hover. The front paper lifts upward while back papers
+fan left and right. Six color variants (blue, black, grey, yellow, orange, red) and three sizes (sm, md, lg). Uses
+Tailwind gradient backgrounds and framer-motion whileHover variant propagation. Great for file system UIs,
+portfolio cards, and drag-and-drop indicators.
+File path: components/ui/folder-components.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+color
+"blue"|"black"|"grey"
+|"yellow"|"orange"|"r
+ed"
+"blue"
+Folder color theme
+size
+"sm"|"md"|"lg"
+"lg"
+Folder size (sm=96px,
+md=128px, lg=160px)
+label
+string
+—
+Text badge shown
+bottom-left
+className
+string
+—
+Extra Tailwind classes on
+outer div
+Integration Steps
+ Copy folder-components.tsx into /components/ui/
+ 
+ Run: npm install framer-motion
+ 
+ Ensure cn() utility exists at @/lib/utils (shadcn adds this automatically)
+ 
+ Usage:
+ 
+ WHITE-LABEL: Add custom colors by extending colorMap and FolderColor type
+ 
+ WHITE-LABEL: Add 'xl' size by extending sizeMap and FolderSize type
+ 
+ The mask CSS class uses -webkit-mask — ensure Tailwind is configured with arbitrary values
+ 
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 20
+components/ui/folder-components.tsx
+"use client";
+import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
+const spring = { type:"spring", stiffness:300, damping:22 } as const;
+// WHITE-LABEL: Add your own color variants here
+const colorMap = {
+  blue: { folder:"from-blue-400 to-blue-500",
+    flap:"bg-blue-300/50", paperFront:"bg-blue-50",
+    paperLine:"bg-blue-300/40", paperBorder:"border-blue-200",
+    labelBg:"bg-blue-800/20", folderBorder:"border-white/30" },
+  // ... black, grey, yellow, orange, red
+};
+export const Folder = ({ color="blue", size="lg", label, className }) => {
+  const c = colorMap[color];
+  const s = sizeMap[size];
+  return (
+    <motion.div initial="rest" whileHover="hover" animate="rest"
+      className={cn("relative cursor-pointer overflow-hidden
+        border-t-2 bg-linear-to-b", s.container, c.folder, c.folderBorder, className)}>
+      {/* Front flap, back papers with spring variants, label */}
+      {/* See full source in folder-components.tsx */}
+    </motion.div>
+  );
+};
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 21
+Hyperframes HTML composition
+/hyperframes
+Create a 4-second folder hover effect reveal for a "Components" card.
+Motion feel: bouncy. Spring stiffness 300, damping 22.
+<div id="root" data-composition-id="folder-hover"
+     data-start="0" data-width="1920" data-height="1080">
+  <div id="bg" class="clip" data-start="0" data-duration="4"
+       data-track-index="0"
+       style="position:absolute;inset:0;
+              background:linear-gradient(135deg,#e0e7ff,#f0f9ff)"/>
+  <!-- Folder body -->
+  <div id="folder" class="clip" data-start="0" data-duration="4"
+       data-track-index="1"
+       style="position:absolute;top:50%;left:50%;
+              transform:translate(-50%,-50%);
+              width:160px;height:160px;border-radius:40px;
+              background:linear-gradient(to bottom, #60a5fa, #3b82f6);
+              border-top:2px solid rgba(255,255,255,.3)">
+    <!-- Back paper left -->
+    <div id="paper-bl" style="position:absolute;left:28px;right:28px;
+         top:18px;height:100px;border-radius:16px;
+         background:rgba(219,234,254,.6)"/>
+    <!-- Front paper -->
+    <div id="paper-f" style="position:absolute;left:28px;right:28px;
+         top:14px;height:100px;border-radius:12px;
+         background:#eff6ff;border-top:1px solid #bfdbfe;
+         display:flex;flex-direction:column;padding:12px;gap:6px">
+      <div style="height:4px;width:75%;border-radius:9999px;background:rgba(147,197,253,.4)"/>
+      <div style="height:4px;width:50%;border-radius:9999px;background:rgba(147,197,253,.4)"/>
+    </div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline();
+  tl.to("#folder", { scale:1.05, duration:0.3,
+      ease:"power1.out" }, 0.5)
+    .to("#paper-bl", { rotate:6, y:-6, duration:0.4,
+      ease:"back.out(1.7)" }, 0.6)
+    .to("#paper-f", { y:-4, duration:0.4,
+      ease:"back.out(1.7)" }, 0.6)
+    .to(["#paper-f","#paper-bl","#folder"], { y:0, rotate:0, scale:1,
+      duration:0.5, ease:"back.out(1.2)" }, 2.5);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 22
+7
+InfiniteBentoPan
+Dashboard Video
+remotion @remotion/player
+A Remotion composition that pans diagonally across a 3500x2500 super-canvas packed with 48 animated bento
+cards (chart, counter, gradient, code, logo, stat, bars). Each card's data animates using a seeded sine-wave noise
+function — fully deterministic. Wraps in @remotion/player for live preview in Next.js. Render to MP4 for use as a
+loop background in hero sections or product demos.
+File path: components/ui/infinite-bento-pan.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+panSpeed
+number
+1
+Speed multiplier for
+diagonal pan (0.5 = slow, 2
+= fast)
+accentColor
+string
+"#7c3aed"
+Card chart/bar accent color
+— use your brand color
+speed
+number
+1
+Animation frame speed
+multiplier
+Integration Steps
+ Copy infinite-bento-pan.tsx into /components/ui/
+ 
+ Run: npm install remotion @remotion/player
+ 
+ Add 'use client' directive — Remotion Player is client-only
+ 
+ Usage: import { Player } from "@remotion/player" + InfiniteBentoPan in inputProps
+ 
+ WHITE-LABEL: Change accentColor to your brand primary color
+ 
+ WHITE-LABEL: Update CARDS array labels — replace 'Revenue','MRR','Uptime' etc. with your metrics
+ 
+ WHITE-LABEL: Modify CodeCard line colors to match your brand palette
+ 
+ Render to video: npx remotion render src/remotion/Root.tsx InfiniteBentoPan out.mp4
+ 
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 23
+components/ui/infinite-bento-pan.tsx
+"use client";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+// WHITE-LABEL: Update card labels to your real metrics
+const CARDS = [
+  { x:80,  y:80,  w:480, h:280, kind:"chart",   hue:220, label:"Revenue" },
+  { x:600, y:80,  w:280, h:280, kind:"counter", hue:280, label:"MRR" },
+  // ... 46 more cards
+];
+function noise(i, frame) {
+  // Seeded deterministic — no Math.random()
+  return Math.sin(frame / 30 + i) * 0.5 + 0.5;
+}
+export function InfiniteBentoPan({
+  panSpeed=1, accentColor="#7c3aed", speed=1
+}: InfiniteBentoPanProps) {
+  const frame = useCurrentFrame() * speed;
+  const { durationInFrames, width, height } = useVideoConfig();
+  const t = interpolate(frame, [0, durationInFrames], [0, 1],
+    { extrapolateLeft:"clamp", extrapolateRight:"clamp" });
+  const px = t * (3500 - width) * Math.min(1, panSpeed);
+  const py = t * (2500 - height) * Math.min(1, panSpeed);
+  // ... render CARDS with diagonal transform
+}
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 24
+Hyperframes HTML composition
+/hyperframes
+Create a 30-second 16:9 infinite bento dashboard pan as a looping background.
+This component requires Remotion — use the Hyperframes + Remotion bridge.
+// NOTE: For pure Hyperframes (no Remotion), recreate the pan effect:
+<div id="root" data-composition-id="bento-pan"
+     data-start="0" data-width="1920" data-height="1080">
+  <div id="canvas" class="clip" data-start="0" data-duration="30"
+       data-track-index="0"
+       style="position:absolute;left:0;top:0;
+              width:3500px;height:2500px;background:#050505">
+    <!-- Sample card -->
+    <div style="position:absolute;left:80px;top:80px;
+         width:480px;height:280px;border-radius:18px;
+         background:linear-gradient(180deg,#131313,#0a0a0a);
+         border:1px solid rgba(255,255,255,.07);padding:18px;color:white">
+      <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.55);
+           text-transform:uppercase;margin-bottom:8px">REVENUE</div>
+    </div>
+    <!-- Add 47 more cards following CARDS array -->
+  </div>
+  <!-- Radial vignette -->
+  <div data-track-index="99"
+       style="position:absolute;inset:0;pointer-events:none;
+              background:radial-gradient(circle at center,
+              transparent 30%, rgba(0,0,0,.85) 80%, #000 100%)"/>
+</div>
+<script>
+  const tl = gsap.timeline();
+  // Diagonal pan: x 0 -> -1580, y 0 -> -1420 over 30s
+  tl.to("#canvas", { x:-1580, y:-1420, duration:30,
+      ease:"none" });
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 25
+8
+MaterialUIDropdown
+Navigation Menu
+@radix-ui/react-dropdown-menu lucide-react
+Drop-in replacement for Radix UI's DropdownMenu with Material Design 3 dual-physics ripple engine, directional
+sweep-in/out animations, staggered item entrance, and a drilldown context for nested sub-pages. Supports radio
+groups, checkboxes, separators, and page-based navigation (DropdownMenuPage +
+DropdownMenuPageTrigger). Clip-path animations are direction-aware (top/bottom/left/right).
+File path: components/ui/material-ui-dropdown-menu.tsx
+Props Reference
+ Export
+ Replaces
+ Description
+DropdownMenu
+Radix Root
+Adds drilldown context + reset on open
+DropdownMenuContent
+Radix Content
+Adds M3 sweep animations + height morph
+DropdownMenuItem
+Radix Item
+Adds dual-physics ripple + select delay
+DropdownMenuPage
+—
+Sub-page with slide-in/out transition
+DropdownMenuPageTri
+gger
+—
+Item that navigates to a
+DropdownMenuPage
+Integration Steps
+ Copy material-ui-dropdown-menu.tsx into /components/ui/
+ 
+ Run: npm install @radix-ui/react-dropdown-menu lucide-react
+ 
+ Ensure cn() utility exists at @/lib/utils
+ 
+ Drop-in: replace any import from '@/components/ui/dropdown-menu' with this file
+ 
+ Add pages with inside DropdownMenuContent
+ 
+ Navigate with
+ 
+ WHITE-LABEL: The M3 sweep animation radius is read from the content className's rounded-* value
+ 
+ Keep data-state='open'/'closed' — these drive all clip-path animations via CSS
+ 
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 26
+components/ui/material-ui-dropdown-menu.tsx
+"use client";
+import * as React from "react";
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { ChevronRight, ChevronLeft, Check, Circle } from "lucide-react";
+import { cn } from "@/lib/utils";
+// Drilldown context for nested page navigation
+const DrilldownContext = React.createContext(null);
+// Dual-physics ripple: "trigger" = gentle area-based,
+//                       "item" = snappy explosive
+const useInternalRipple = ({ variant="item" } = {}) => {
+  // Web Animations API — no framer-motion dependency
+  // Trigger: cubic-bezier(0.4,0,0.2,1), 600-1000ms
+  // Item: cubic-bezier(0.2,0,0,1), 400-1000ms
+};
+// M3 sweep CSS injected once via dangerouslySetInnerHTML:
+// @keyframes m3-sweep-down/up/left/right (clip-path inset)
+// @keyframes m3-item-cinematic (translateY + scale)
+export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
+  DropdownMenuItem, DropdownMenuPage, DropdownMenuPageTrigger,
+  DropdownMenuCheckboxItem, DropdownMenuRadioGroup,
+  DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuLabel };
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 27
+Hyperframes HTML composition
+/hyperframes
+Create a 5-second dropdown menu open + drilldown animation demo.
+Transition: M3 sweep-down. Item entrance: staggered translateY + scale.
+<div id="root" data-composition-id="dropdown-demo"
+     data-start="0" data-width="1920" data-height="1080">
+  <div id="bg" class="clip" data-start="0" data-duration="5"
+       data-track-index="0"
+       style="position:absolute;inset:0;background:#f8f8f8"/>
+  <!-- Trigger button -->
+  <div id="trigger" class="clip" data-start="0" data-duration="5"
+       data-track-index="1"
+       style="position:absolute;top:280px;left:50%;
+              transform:translateX(-50%);padding:10px 20px;
+              background:white;border:1px solid #e5e5e5;
+              border-radius:12px;font-size:14px;font-weight:600;
+              box-shadow:0 1px 4px rgba(0,0,0,.08)">Open Menu</div>
+  <!-- Dropdown menu -->
+  <div id="menu" class="clip" data-start="0.8" data-duration="4"
+       data-track-index="2"
+       style="position:absolute;top:340px;left:50%;transform:translateX(-50%);
+              width:256px;background:white;border-radius:12px;
+              border:1px solid rgba(0,0,0,.08);
+              box-shadow:0 8px 32px rgba(0,0,0,.12);
+              clip-path:inset(0 0 100% 0 round 12px);overflow:hidden">
+    <div style="padding:8px 0">
+      <div id="item1" style="padding:14px 16px;font-size:14px;opacity:0">Profile Settings</div>
+      <div id="item2" style="padding:14px 16px;font-size:14px;opacity:0">Share Project</div>
+      <div id="item3" style="padding:14px 16px;font-size:14px;color:#dc2626;opacity:0">Sign Out</div>
+    </div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline();
+  // Menu sweeps down
+  tl.to("#menu", { clipPath:"inset(0 0 0% 0 round 12px)",
+      duration:0.4, ease:"cubic-bezier(0.1,0.8,0.2,1)" }, 0.8)
+  // Items stagger in
+    .from("#item1", { opacity:0, y:8, scale:0.98, duration:0.35,
+      ease:"cubic-bezier(0.1,0.8,0.2,1)" }, 0.88)
+    .from("#item2", { opacity:0, y:8, scale:0.98, duration:0.35,
+      ease:"cubic-bezier(0.1,0.8,0.2,1)" }, 0.92)
+    .from("#item3", { opacity:0, y:8, scale:0.98, duration:0.35,
+      ease:"cubic-bezier(0.1,0.8,0.2,1)" }, 0.96);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 28
+9
+ScrollExpandMedia
+Scroll Hero
+framer-motion next/image
+Scroll-driven media expansion: the video or image starts small (300x400px) and grows to fill the viewport as the
+user scrolls, with the title words splitting apart horizontally. Background image fades out as the media expands.
+Full mobile touch support with differential sensitivity. Children appear after full expansion for the content section.
+Supports YouTube embeds, direct video files, and images.
+File path: components/ui/scroll-expansion-hero.tsx
+Props Reference
+ Prop
+ Type
+ Default
+ Description
+mediaType
+"video"|"image"
+"video"
+Media type to render
+mediaSrc
+string
+required
+Video URL, YouTube URL,
+or image URL
+bgImageSrc
+string
+required
+Background image shown
+before expansion
+posterSrc
+string
+—
+Video poster frame URL
+title
+string
+—
+Title split into two words
+that fly apart
+scrollToExpand
+string
+—
+Hint text below media
+textBlend
+boolean
+false
+mix-blend-difference on title
+text
+Integration Steps
+ Copy scroll-expansion-hero.tsx into /components/ui/ (or /components/blocks/)
+ 
+ Run: npm install framer-motion
+ 
+ Requires next/image — only works in Next.js projects
+ 
+ WHITE-LABEL: Replace mediaSrc with your own video CDN URL
+ 
+ WHITE-LABEL: Replace bgImageSrc with your own Unsplash or branded background
+ 
+ Title split: only the FIRST two words are used for the fly-apart effect — keep title short
+ 
+ Do NOT render inside a scrollable container — component captures the global scroll
+ 
+ For YouTube: pass the full watch?v= URL — component auto-converts to embed with mute/autoplay
+ 
+Unsplash backgrounds: photo-1506744038136-46273834b3fb (valley),
+photo-1469474968028-56623f02e42e (mountains). Video: use a Pexels free CC0 video or your
+own CDN.
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 29
+components/ui/scroll-expansion-hero.tsx
+"use client";
+import { useEffect, useRef, useState, ReactNode } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+interface ScrollExpandMediaProps {
+  mediaType?: "video" | "image";
+  mediaSrc: string;
+  posterSrc?: string;
+  bgImageSrc: string;
+  title?: string;
+  scrollToExpand?: string;
+  textBlend?: boolean;
+  children?: ReactNode;
+}
+const ScrollExpandMedia = ({
+  mediaType="video", mediaSrc, posterSrc,
+  bgImageSrc, title, scrollToExpand, textBlend, children
+}: ScrollExpandMediaProps) => {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [mediaFullyExpanded, setMediaFullyExpanded] = useState(false);
+  // Media grows: 300+progress*1250 wide, 400+progress*400 tall
+  const mediaWidth = 300 + scrollProgress * 1250;
+  const mediaHeight = 400 + scrollProgress * 400;
+  // Title words fly apart: ±progress*150vw
+  const textTranslateX = scrollProgress * 150;
+  // WHITE-LABEL: Replace URLs in consumer:
+  // mediaSrc="https://your-cdn.com/video.mp4"
+  // bgImageSrc="https://images.unsplash.com/photo-XXXX"
+  // ...
+};
+export default ScrollExpandMedia;
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 30
+Hyperframes HTML composition
+/hyperframes
+Recreate the scroll expansion as a 12-second timeline-driven composition.
+Map scroll progress [0,1] to time [0, 6s], then hold expanded for 6s.
+<div id="root" data-composition-id="scroll-expand"
+     data-start="0" data-width="1920" data-height="1080">
+  <!-- Background image fades out -->
+  <div id="bg-img" class="clip" data-start="0" data-duration="12"
+       data-track-index="0"
+       style="position:absolute;inset:0;
+              background-image:url(https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1920);
+              background-size:cover"/>
+  <!-- Expanding media frame -->
+  <div id="media" class="clip" data-start="0" data-duration="12"
+       data-track-index="1"
+       style="position:absolute;top:50%;left:50%;
+              transform:translate(-50%,-50%);
+              width:300px;height:400px;border-radius:16px;overflow:hidden;
+              box-shadow:0 0 50px rgba(0,0,0,.3)">
+    <video muted loop autoplay playsinline
+           style="width:100%;height:100%;object-fit:cover"
+           src="YOUR_VIDEO_URL"/>
+  </div>
+  <!-- Title: first word flies left -->
+  <h2 id="word1" class="clip" data-start="0" data-duration="12"
+      data-track-index="2"
+      style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+             font-size:72px;font-weight:700;color:#dbeafe">
+    Immersive
+  </h2>
+  <!-- Title: second word flies right -->
+  <h2 id="word2" class="clip" data-start="0" data-duration="12"
+      data-track-index="3"
+      style="position:absolute;top:58%;left:50%;transform:translateX(-50%);
+             font-size:72px;font-weight:700;color:#dbeafe">
+    Experience
+  </h2>
+</div>
+<script>
+  const tl = gsap.timeline();
+  // Phase 1 (0-6s): expand media + fly words apart
+  tl.to("#media", { width:1680, height:900, borderRadius:0,
+      duration:6, ease:"power2.inOut" })
+    .to("#word1", { x:"-40vw", duration:6, ease:"power2.inOut" }, 0)
+    .to("#word2", { x:"40vw",  duration:6, ease:"power2.inOut" }, 0)
+    .to("#bg-img", { opacity:0, duration:3, ease:"power1.out" }, 0);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 31
+10
+CalendarBento
+Bento Card
+@radix-ui/react-slot class-variance-authority
+A bento-style booking calendar card inside a reusable BentoCard wrapper. The calendar dynamically renders the
+current month with randomised indigo highlight days. BentoCard handles hover gradient, link wrapping, and the
+animated arrow button that appears on hover. The Button component (shadcn) is included as a dependency.
+Replace the cal.com booking link with your own scheduler.
+File path: components/ui/calendar.tsx
+Props Reference
+ Export
+ Type
+ Description
+Calendar
+Component
+Full booking calendar with BentoCard
+wrapper
+BentoCard
+Component
+Reusable bento wrapper — accepts height,
+linkTo, className
+CalendarDay
+Internal
+Single day cell with random indigo highlight
+Integration Steps
+ Copy calendar.tsx into /components/ui/
+ 
+ Copy button.tsx into /components/ui/ (shadcn button)
+ 
+ Run: npm install @radix-ui/react-slot class-variance-authority
+ 
+ Ensure cn() utility exists at @/lib/utils
+ 
+ WHITE-LABEL: Replace bookingLink URL — change cal.com/aliimam/designali to your scheduler
+ 
+ WHITE-LABEL: Change 'Any questions about Design?' heading to your own CTA text
+ 
+ WHITE-LABEL: Change '30 min call' label to your meeting duration
+ 
+ CalendarDay uses Math.random() for highlights — for deterministic rendering, pass a seeded array
+ 
+ BentoCard is reusable — use it as a wrapper for any card in a bento grid layout
+ 
+Component Code
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 32
+components/ui/calendar.tsx
+"use client";
+import React from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+const dayNames = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+export function Calendar() {
+  const d = new Date();
+  // WHITE-LABEL: Replace with your booking URL
+  const bookingLink = "https://cal.com/YOUR-USERNAME/YOUR-MEETING";
+  return (
+    <BentoCard height="h-auto" linkTo={bookingLink}>
+      <div className="grid h-full gap-5">
+        <div>
+          {/* WHITE-LABEL: Change this CTA text */}
+          <h2 className="mb-4 text-lg md:text-3xl font-semibold">
+            Book a call with us</h2>
+          <p className="mb-2 text-xs text-text-secondary">
+            Choose a time that works for you.</p>
+          <Button className="mt-3 rounded-2xl">Book Now</Button>
+        </div>
+        {/* Calendar grid renders current month */}
+      </div>
+    </BentoCard>
+  );
+}
+export function BentoCard({ children, height="h-auto",
+  showHoverGradient=true, hideOverflow=true, linkTo }) {
+  const card = (
+    <div className={`group relative flex flex-col rounded-2xl
+      border border-border-primary bg-bg-primary p-6
+      hover:bg-indigo-100/10 dark:hover:bg-indigo-900/10 ${height}`}>
+      {showHoverGradient && (
+        <div className="absolute inset-0 z-30
+          bg-gradient-to-tl from-indigo-400/20 via-transparent to-transparent
+          opacity-0 group-hover:opacity-100 transition-opacity duration-300"/>
+      )}
+      {children}
+    </div>
+  );
+  return linkTo ? <a href={linkTo} target="_blank">{card}</a> : card;
+}
+Hyperframes Composition Prompt
+Paste the prompt below (prefixed with /hyperframes) into Claude Code with the Hyperframes
+skill installed. Run npx hyperframes preview to see live, then npx hyperframes render
+--output effect.mp4
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 33
+Hyperframes HTML composition
+/hyperframes
+Create an 8-second bento calendar card reveal animation.
+Motion feel: smooth. Caption tone: Corporate.
+<div id="root" data-composition-id="calendar-bento"
+     data-start="0" data-width="1920" data-height="1080">
+  <div id="bg" class="clip" data-start="0" data-duration="8"
+       data-track-index="0"
+       style="position:absolute;inset:0;background:#f8f7f4"/>
+  <!-- Bento card -->
+  <div id="card" class="clip" data-start="0" data-duration="8"
+       data-track-index="1"
+       style="position:absolute;top:50%;left:50%;
+              transform:translate(-50%,-50%);
+              width:600px;background:white;
+              border-radius:24px;border:1px solid #e5e5e5;
+              padding:24px;box-shadow:0 4px 24px rgba(0,0,0,.06);opacity:0">
+    <h2 style="font-size:28px;font-weight:600;margin-bottom:12px">
+      Book a 30-min call</h2>
+    <p style="font-size:14px;color:#666;margin-bottom:16px">
+      Choose a time that works for you.</p>
+    <!-- Calendar grid -->
+    <div style="background:#f8f7f4;border-radius:16px;padding:16px">
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px">May, 2025</div>
+      <div id="cal-grid"
+           style="display:grid;grid-template-columns:repeat(7,32px);gap:8px">
+        <!-- Day cells: indigo for highlighted days -->
+        <div style="background:#6366f1;border-radius:8px;width:32px;height:32px;
+             display:flex;align-items:center;justify-content:center;
+             color:white;font-size:13px;font-weight:500">7</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline();
+  tl.from("#card", { opacity:0, y:24, scale:0.97,
+      duration:0.8, ease:"power2.out" }, 0.3)
+    .from("#cal-grid > *", { opacity:0, scale:0, duration:0.3,
+      stagger:0.02, ease:"back.out(1.4)" }, 1);
+  window.__timelines = [tl];
+</script>
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 34
+Z
+Master Install & White-Label Checklist
+Master Install Command
+One-time setup
+# Install ALL dependencies for all 10 effects in one command
+npm install framer-motion motion lucide-react \
+  @radix-ui/react-dropdown-menu @radix-ui/react-slot \
+  class-variance-authority \
+  remotion @remotion/player
+# If starting from scratch:
+npx create-next-app@latest my-effects-app --typescript --tailwind --eslint
+cd my-effects-app && npx shadcn@latest init
+White-Label Checklist — Apply to Every Effect
+ Component
+ White-label action required
+HandWrittenTitle
+Replace KokonutUI SVG tag with your brand name
+DynamicIslandTOC
+Change 'TABLE OF CONTENTS' label string to your brand phrase
+ScrollTiltedGrid
+Replace DEFAULT_GRID_IMAGES array with your portfolio/product images
+CurtainThemeToggle
+Update TOKENS light.pageBg and dark.pageBg to your brand colors
+PrismaHero
+Replace video src, navItems array, title text, CTA button label
+FolderHover
+Update colorMap to include your brand colors as a new variant
+InfiniteBentoPan
+Update CARDS labels to your real metrics (Revenue → ARR, etc.)
+MaterialUIDropdown
+No brand strings — menu content is fully prop-driven
+ScrollExpandMedia
+Replace mediaSrc + bgImageSrc in consumer code; update title
+CalendarBento
+Replace bookingLink with your own scheduler URL; update CTA text
+Recommended File Structure
+
+
+WHITE-LABEL VIDEO EFFECTS — COMPONENT INTEGRATION GUIDE
+shadcn · Tailwind · TypeScript
+Page 35
+Project structure
+my-app/
+■■■ components/
+■   ■■■ ui/                       ← All 10 effects go here
+■       ■■■ hand-writing-text.tsx
+■       ■■■ dynamic-island-toc.tsx
+■       ■■■ scroll-tilted-grid.tsx
+■       ■■■ curtain-theme-toggle.tsx
+■       ■■■ prisma-hero.tsx
+■       ■■■ folder-components.tsx
+■       ■■■ infinite-bento-pan.tsx
+■       ■■■ material-ui-dropdown-menu.tsx
+■       ■■■ scroll-expansion-hero.tsx
+■       ■■■ calendar.tsx           ← Includes BentoCard
+■       ■■■ button.tsx             ← shadcn button (calendar dep)
+■■■ lib/
+■   ■■■ utils.ts                  ← cn() utility (shadcn adds this)
+■■■ public/
+■   ■■■ noise.svg                 ← Required by PrismaHero
+■■■ app/
+    ■■■ globals.css               ← Add .noise-overlay styles
+HYPERFRAMES WORKFLOW: npx hyperframes init my-effects → open in Claude Code → paste any
+composition prompt from this guide prefixed with /hyperframes → npx hyperframes preview →
+iterate → npx hyperframes render --output effect.mp4 → use as background video in
+PrismaHero or ScrollExpandMedia.

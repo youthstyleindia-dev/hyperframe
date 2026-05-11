@@ -1,0 +1,47 @@
+<template id="scene8-solution-reveal-template">
+  <div
+    data-composition-id="scene8-solution-reveal"
+    data-start="22" data-width="1080" data-height="1920" data-duration="1"
+  >
+    <div class="s8-layout">
+      <div class="s8-glow" id="s8-glow"></div>
+      <div class="brush-layer" id="s8-brush">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+          <path d="M0 150 Q250 120 500 150 T1000 150 V200 H0 Z" fill="var(--accent-solution)" />
+        </svg>
+      </div>
+      <div class="s8-title" id="s8-title">
+        <div class="label">HERE IS</div>
+        <div class="climax kinetic-text" id="s8-fix">THE FIX:</div>
+        <div class="sub highlight-yellow">3 MODIFIERS</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene8-solution-reveal"] { position: absolute; inset: 0; }
+      .s8-layout { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .s8-glow { position: absolute; width: 800px; height: 800px; background: radial-gradient(circle, rgba(123, 47, 255, 0.4) 0%, transparent 70%); opacity: 0; }
+      .brush-layer { position: absolute; width: 100%; height: 400px; transform: scaleX(0); transform-origin: left; opacity: 0.8; }
+      .brush-layer svg { width: 100%; height: 100%; filter: blur(20px); }
+      .s8-title { text-align: center; position: relative; }
+      .label { font-family: var(--font-display); font-size: 50px; opacity: 0; }
+      .climax { font-size: 180px; margin: 10px 0; opacity: 0; }
+      .sub { font-family: var(--font-display); font-weight: 900; font-size: 60px; opacity: 0; }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.to('#s8-brush', { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0);
+        tl.to('#s8-glow', { opacity: 1, duration: 0.8 }, 0);
+        tl.to('.label', { opacity: 1, y: -10, duration: 0.3 }, 0.1);
+        tl.to('#s8-fix', { opacity: 1, scale: 1.1, duration: 0.4, ease: "back.out(2)" }, 0.3);
+        tl.to('#s8-fix', { scale: 1, duration: 0.2 }, 0.7);
+        tl.to('.sub', { opacity: 1, x: 20, duration: 0.4 }, 0.6);
+        tl.set({}, {}, 1);
+        window.__timelines['scene8-solution-reveal'] = tl;
+      })();
+    </script>
+  </div>
+</template>

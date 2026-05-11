@@ -1,0 +1,19 @@
+<template id="scene6_voice_template">
+  <div data-composition-id="scene6_voice" data-start="17" data-duration="2">
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:150px;">
+      <div id="mic_s6" style="width:450px;text-align:center;opacity:0;">
+        <div style="font-family:var(--font-display);font-weight:900;font-size:150px;color:var(--accent-problem);">❌</div>
+        <div style="font-family:var(--font-display);font-weight:900;font-size:55px;color:var(--accent-problem);">YOUR VOICE</div>
+      </div>
+    </div>
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.to('#mic_s6', { opacity: 1, x: -30, duration: 0.5 }, 0.2);
+        tl.set({}, {}, 2);
+        window.__timelines['scene6_voice'] = tl;
+      })();
+    </script>
+  </div>
+</template>

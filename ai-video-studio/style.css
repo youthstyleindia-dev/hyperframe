@@ -1,0 +1,280 @@
+/* 
+   ANTIGRAVITY MASTER DESIGN SYSTEM 
+   Cinematic AI Founder Reel - Signal Blue + Void Black
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root {
+  /* Cinematic Founder Palette */
+  --bg-void: #0C0C0F;
+  --accent-blue: #5B8CFF;
+  --accent-yellow: #FFD600;
+  --accent-red: #FF4444;
+  --text-white: #FFFFFF;
+  --text-slate: #6B6B7E;
+  
+  /* UI Panels */
+  --ui-panel: #1A1A24;
+  
+  /* Typography Pairs */
+  --font-headline: 'Bebas Neue', cursive;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Global Settings */
+  --safe-margin: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  overflow: hidden;
+  width: 1080px;
+  height: 1350px; /* Optimized for Instagram Reels 4:5 aspect ratio */
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+}
+
+/* Texture & Atmosphere */
+#grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='noiseFilter'><feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23noiseFilter)'/></svg>");
+  z-index: 1000;
+  pointer-events: none;
+}
+
+#atmosphere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(91, 140, 255, 0.15) 0%, transparent 70%);
+  z-index: 950;
+  pointer-events: none;
+}
+
+/* Dust Particles (CSS Animation) */
+#dust {
+  position: absolute;
+  inset: 0;
+  z-index: 960;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Subject Wrapper */
+#face-wrapper {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  opacity: 0.8; /* Subtle blend */
+}
+
+#face-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.4) contrast(1.1) brightness(0.9) blue(0.1);
+  /* Note: blue filter is conceptual, actual CSS uses more complex filters or overlays */
+}
+
+/* Scene Layers */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-margin);
+}
+
+/* Typography Utility Classes */
+.hero-word {
+  font-family: var(--font-headline);
+  font-size: 160px;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.headline-text {
+  font-family: var(--font-headline);
+  font-size: 80px;
+  text-transform: uppercase;
+}
+
+.body-ui {
+  font-family: var(--font-body);
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.ghost-bg-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-headline);
+  font-size: 500px;
+  color: var(--accent-blue);
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* New UI Components */
+.ui-tag {
+  background: var(--ui-panel);
+  border: 2px solid var(--accent-blue);
+  padding: 20px 40px;
+  border-radius: 4px;
+  font-family: var(--font-headline);
+  font-size: 48px;
+  color: var(--text-white);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.typing-box {
+  background: var(--ui-panel);
+  padding: 40px;
+  border-radius: 8px;
+  width: 700px;
+  font-family: var(--font-body);
+  font-size: 36px;
+  color: var(--text-white);
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 40px;
+  background: var(--accent-blue);
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.list-panel {
+  background: var(--ui-panel);
+  border-left: 8px solid var(--accent-blue);
+  padding: 30px 50px;
+  margin-bottom: 25px;
+  width: 800px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.list-number {
+  font-family: var(--font-headline);
+  font-size: 60px;
+  color: var(--accent-blue);
+}
+
+.folder-icon {
+  width: 250px;
+  height: 250px;
+  background: var(--accent-blue);
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/></svg>") no-repeat center;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/></svg>") no-repeat center;
+  box-shadow: 0 0 60px rgba(91, 140, 255, 0.4);
+}
+
+#flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  background: var(--accent-red);
+  opacity: 0;
+}
+
+/* Animations & Effects */
+.glow-blue {
+  filter: drop-shadow(0 0 20px rgba(91, 140, 255, 0.6));
+}
+
+.glow-white {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+}
+
+.antigravity-float {
+  animation: float-sinusoidal 2s ease-in-out infinite;
+}
+
+@keyframes float-sinusoidal {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.spring-pop {
+  animation: spring-pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes spring-pop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.chat-bubble {
+  background: var(--ui-panel);
+  border: 1px solid var(--accent-blue);
+  padding: 30px;
+  border-radius: 20px 20px 0 20px;
+  font-family: var(--font-body);
+  color: var(--text-white);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.waveform-circle {
+  width: 400px;
+  height: 400px;
+  border: 2px solid var(--accent-blue);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.3;
+  animation: rotate-slow 10s linear infinite;
+  z-index: 5;
+}
+
+@keyframes rotate-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.notification-stripe {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26, 26, 36, 0.9);
+  border-bottom: 2px solid var(--accent-blue);
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--accent-blue);
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+

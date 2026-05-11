@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>50-Modifier Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&amp;family=Newsreader:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#11002d",
+                        "surface": "#fcf9f2",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed-dim": "#dfc38b",
+                        "secondary-fixed": "#fcdfa5",
+                        "primary-fixed": "#e5e2e1",
+                        "outline": "#747878",
+                        "secondary-container": "#f9dca2",
+                        "tertiary-fixed": "#ecdcff",
+                        "inverse-primary": "#c8c6c5",
+                        "surface-container": "#f1eee7",
+                        "secondary": "#705c2d",
+                        "on-secondary-fixed": "#251a00",
+                        "on-primary-container": "#898888",
+                        "background": "#fcf9f2",
+                        "surface-container-high": "#ebe8e1",
+                        "surface-container-low": "#f6f3ec",
+                        "on-secondary-fixed-variant": "#574418",
+                        "on-surface": "#1c1c18",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#2c0f55",
+                        "on-primary-fixed-variant": "#474746",
+                        "primary-container": "#212121",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#977bc5",
+                        "primary": "#0a0a0a",
+                        "outline-variant": "#c4c7c7",
+                        "tertiary-fixed-dim": "#d5baff",
+                        "surface-container-highest": "#e5e2db",
+                        "on-background": "#1c1c18",
+                        "on-secondary-container": "#756031",
+                        "inverse-on-surface": "#f3f0e9",
+                        "on-tertiary-fixed-variant": "#53397d",
+                        "on-primary-fixed": "#1b1c1c",
+                        "on-tertiary-fixed": "#26074f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dcdad3",
+                        "surface-bright": "#fcf9f2",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e5e2db",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#31312c",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "stack-sm": "8px",
+                        "safe-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "serif-sub": ["Newsreader"],
+                        "hero-lg": ["Epilogue"],
+                        "label-caps": ["Epilogue"],
+                        "hero-xl": ["Epilogue"],
+                        "body-reg": ["Newsreader"],
+                        "background-ghost": ["Epilogue"]
+                    },
+                    "fontSize": {
+                        "serif-sub": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "hero-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "hero-xl": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-reg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "background-ghost": ["120px", { "lineHeight": "110px", "fontWeight": "900" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .soft-shadow {
+            box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.05), -5px -5px 20px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-screen w-full flex justify-center items-center overflow-hidden antialiased noise-bg relative">
+<!-- Atmospheric Layer -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-5 pointer-events-none overflow-hidden">
+<span class="font-background-ghost text-background-ghost text-on-surface rotate-90 select-none whitespace-nowrap">LIBRARY</span>
+</div>
+<!-- Cinematic Lighting -->
+<div class="absolute top-0 right-0 w-3/4 h-3/4 bg-tertiary-fixed opacity-30 blur-3xl rounded-full z-0 pointer-events-none transform translate-x-1/4 -translate-y-1/4"></div>
+<!-- The Watch Corners (Vintage Motifs) -->
+<div class="absolute top-0 left-0 p-safe-margin z-20 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-[40px] font-light" style="font-variation-settings: 'FILL' 0;">watch</span>
+</div>
+<div class="absolute bottom-0 right-0 p-safe-margin z-20 text-on-surface-variant/40">
+<span class="material-symbols-outlined text-[40px] font-light" style="font-variation-settings: 'FILL' 0;">watch</span>
+</div>
+<!-- Page Indicator -->
+<div class="absolute top-safe-margin right-safe-margin z-20">
+<span class="font-label-caps text-label-caps text-on-surface-variant">11</span>
+</div>
+<!-- Main Container (9:16 Aspect Ratio constraints for preview, typical mobile width) -->
+<main class="relative z-10 w-full max-w-[430px] h-[932px] flex flex-col justify-between p-safe-margin">
+<!-- Top Section -->
+<header class="w-full pt-stack-sm text-center">
+<p class="font-serif-sub text-serif-sub text-on-surface-variant">
+               and I will send you my full
+            </p>
+</header>
+<!-- Center Canvas - The Book Object -->
+<section class="flex-grow flex items-center justify-center relative">
+<div class="relative w-full max-w-[280px] aspect-[3/4] bg-surface-container-lowest rounded-lg border border-outline-variant/30 soft-shadow flex flex-col items-center justify-center p-stack-md z-10 overflow-hidden group">
+<!-- Internal Glow -->
+<div class="absolute inset-0 bg-gradient-to-br from-tertiary-fixed/40 to-transparent opacity-50 z-0"></div>
+<!-- Content -->
+<div class="relative z-10 text-center flex flex-col items-center gap-stack-sm">
+<span class="material-symbols-outlined text-[48px] text-tertiary-container mb-stack-sm" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<h2 class="font-hero-lg text-[32px] leading-tight font-bold text-on-surface uppercase tracking-tight">
+                         50-Modifier<br/>Library
+                     </h2>
+</div>
+<!-- Decorative element on book -->
+<div class="absolute bottom-stack-md left-1/2 transform -translate-x-1/2 w-1/2 h-[2px] bg-tertiary-container/20"></div>
+</div>
+<!-- Glow behind the book -->
+<div class="absolute w-[300px] h-[300px] bg-tertiary-container/10 rounded-full blur-2xl z-0 mix-blend-multiply"></div>
+</section>
+<!-- Bottom Section -->
+<footer class="w-full flex flex-col items-center gap-stack-lg pb-stack-lg">
+<h1 class="font-hero-xl text-hero-xl text-primary text-center">
+                instantly.
+            </h1>
+<button class="w-full bg-tertiary text-on-tertiary py-stack-md px-safe-margin rounded font-label-caps text-label-caps flex items-center justify-center gap-2 hover:bg-tertiary-container transition-colors duration-300">
+<span>ACCESS LIBRARY</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</footer>
+</main>
+</body></html>

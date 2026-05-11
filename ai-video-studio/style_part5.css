@@ -1,0 +1,589 @@
+/*
+  ╔══════════════════════════════════════════════════════════════╗
+  ║   QUORA INCOME BLUEPRINT — PART 5                           ║
+  ║   White-Label Cinematic Design System                       ║
+  ║   Following: cinematic-edit-director.skill + PDF guidelines ║
+  ╚══════════════════════════════════════════════════════════════╝
+*/
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+/* ═══════════════════════════════════════
+   DESIGN TOKENS (White-Label PDF System)
+   ═══════════════════════════════════════ */
+:root {
+  /* Futuristic Palette (White-Label) */
+  --bg-void:        #050505;
+  --bg-panel:       #0A0A0A;
+  --bg-card:        rgba(255, 255, 255, 0.05);
+
+  /* Neon Accents */
+  --cyan:           #00F0FF;
+  --cyan-glow:      rgba(0, 240, 255, 0.3);
+  --pink:           #FF00E5;
+  --pink-glow:      rgba(255, 0, 229, 0.3);
+  --yellow:         #FFD600;
+  --red:            #FF3B3B;
+  --white:          #FFFFFF;
+  --slate:          #8090A8;
+
+  /* Glass Panels */
+  --glass-bg:       rgba(255, 255, 255, 0.06);
+  --glass-border:   rgba(255, 255, 255, 0.12);
+  --glass-blur:     24px;
+
+  /* Typography */
+  --font-display:   'Orbitron', sans-serif;
+  --font-body:      'Inter', sans-serif;
+  --font-mono:      'DM Mono', monospace;
+
+  /* Layout */
+  --safe-h: 100px;
+  --safe-v: 120px;
+  --radius-card: 24px;
+  --radius-pill: 60px;
+}
+
+/* ═══════════════════════════════
+   RESET + BASE
+   ═══════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-void);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--bg-void);
+  box-shadow: 0 0 100px rgba(0,0,0,0.8);
+}
+
+/* ═══════════════════════════════
+   TEXTURE LAYERS (White-Label MG)
+   ═══════════════════════════════ */
+#grain-overlay {
+  position: absolute; inset: 0; z-index: 900;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  animation: grain-drift 0.12s steps(1) infinite;
+}
+
+@keyframes grain-drift {
+  0%   { transform: translate(0,0); }
+  25%  { transform: translate(-4px, 2px); }
+  50%  { transform: translate(4px, -2px); }
+  75%  { transform: translate(-2px, -4px); }
+  100% { transform: translate(2px, 4px); }
+}
+
+#vignette {
+  position: absolute; inset: 0; z-index: 890; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,0.92) 100%);
+}
+
+#scanlines {
+  position: absolute; inset: 0; z-index: 895; pointer-events: none; opacity: 0.025;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 3px,
+    rgba(255,255,255,0.15) 3px, rgba(255,255,255,0.15) 4px
+  );
+}
+
+/* ═══════════════════════════════
+   SUBJECT VIDEO LAYER
+   ═══════════════════════════════ */
+#face-wrapper {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+}
+
+#face-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 40%; /* Perfect center focus for portrait reels */
+  /* Cinematic grade */
+  filter: saturate(0.88) contrast(1.08) brightness(0.93) hue-rotate(-3deg);
+}
+
+/* ── Global Utility Classes ── */
+.hero-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to bottom, #fff 0%, #aaa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.neon-text {
+  text-shadow: 0 0 20px var(--cyan);
+  color: var(--cyan);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: 40px;
+}
+
+.ai-asset {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  border: 1px solid var(--glass-border);
+}
+
+/* ── Layout Modes ── */
+.dynamic-paint { position: relative; overflow: hidden; }
+.glass-card-ui { display: flex; flex-direction: column; gap: 30px; }
+.style-morph { position: relative; }
+
+/* ── Glitch FX ── */
+.glitch-text {
+  position: relative;
+  animation: glitch-skew 4s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(0.5deg); }
+  24% { transform: skew(-1deg); }
+  28% { transform: skew(0deg); }
+  70% { transform: skew(0deg); }
+  71% { transform: skew(-2deg); }
+  75% { transform: skew(1deg); }
+  80% { transform: skew(0deg); }
+}
+
+/* ═══════════════════════════════
+   SCENE LAYERS
+   ═══════════════════════════════ */
+.scene-layer {
+  position: absolute; inset: 0; z-index: 20;
+  padding: var(--safe-v) var(--safe-h);
+  pointer-events: none;
+  visibility: hidden; opacity: 0;
+}
+
+/* ═══════════════════════════════════════════
+   SCENE 1 — HOOK
+   "How to make $1K–$5K on Quora every month"
+   Duration: 0:00–0:05
+   ═══════════════════════════════════════════ */
+
+#s1-hook-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--cyan); color: #000;
+  font-family: var(--font-mono); font-weight: 500; font-size: 28px;
+  padding: 8px 24px; border-radius: var(--radius-pill);
+  letter-spacing: 4px;
+  opacity: 0;
+}
+
+#s1-main {
+  margin-top: 50px;
+  opacity: 0;
+}
+
+#s1-eyebrow {
+  font-family: var(--font-body); font-size: 40px; font-weight: 600;
+  color: var(--slate); letter-spacing: 2px; text-transform: uppercase;
+}
+
+#s1-money {
+  font-family: var(--font-display); font-size: 200px; line-height: 0.85;
+  color: var(--yellow);
+  text-shadow: 0 0 60px rgba(255,214,0,0.4), 0 0 120px rgba(255,214,0,0.2);
+  letter-spacing: -4px;
+}
+
+#s1-sub {
+  font-family: var(--font-body); font-size: 52px; font-weight: 700;
+  color: var(--white); margin-top: 20px;
+}
+
+.accent-orange { color: var(--orange); }
+.accent-cyan   { color: var(--cyan); }
+.accent-yellow { color: var(--yellow); }
+
+#s1-scroll-hint {
+  position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 24px; color: var(--slate);
+  opacity: 0;
+  animation: bounce-hint 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce-hint {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ═══════════════════════════════════════════
+   SCENE 2 — PROBLEM
+   "Why most people fail on Quora"
+   Duration: 0:05–0:10
+   ═══════════════════════════════════════════ */
+
+#s2-label {
+  font-family: var(--font-display); font-size: 56px; color: var(--red);
+  letter-spacing: 6px; margin-bottom: 50px;
+  opacity: 0;
+}
+
+.problem-card {
+  display: flex; align-items: center; gap: 30px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(255,59,59,0.25);
+  border-left: 5px solid var(--red);
+  border-radius: var(--radius-card);
+  padding: 32px 40px; margin-bottom: 24px;
+  backdrop-filter: blur(var(--glass-blur));
+  opacity: 0; transform: translateX(-60px);
+}
+
+.pc-icon { font-size: 44px; }
+.pc-text  {
+  font-family: var(--font-body); font-size: 38px; font-weight: 600;
+  color: var(--white); line-height: 1.3;
+}
+
+/* ═══════════════════════════════════════════
+   SCENE 3 — STEP 01: Crystal Clear Niche
+   Duration: 0:10–0:15
+   ═══════════════════════════════════════════ */
+
+#s3-step-badge {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 26px; color: var(--cyan);
+  border: 1px solid var(--cyan); padding: 6px 20px; border-radius: 4px;
+  letter-spacing: 4px; opacity: 0; margin-bottom: 20px;
+}
+
+#s3-title {
+  font-family: var(--font-display); font-size: 110px; line-height: 0.9;
+  color: var(--white); margin-bottom: 50px; opacity: 0;
+}
+
+#s3-quora-ui {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: 40px;
+  backdrop-filter: blur(var(--glass-blur));
+  margin-bottom: 40px;
+  opacity: 0;
+}
+
+#s3-ui-label {
+  font-family: var(--font-mono); font-size: 22px; color: var(--slate);
+  margin-bottom: 24px; letter-spacing: 2px;
+}
+
+.quora-chip {
+  display: inline-block;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--white); font-size: 32px; font-weight: 600;
+  padding: 14px 30px; border-radius: var(--radius-pill);
+  margin: 8px; cursor: default;
+  transition: all 0.3s ease;
+}
+
+.quora-chip.selected {
+  background: var(--cyan-glow);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0,212,255,0.3);
+}
+
+#s3-formula {
+  display: flex; align-items: center; gap: 20px;
+  opacity: 0;
+}
+
+.formula-part {
+  font-family: var(--font-display); font-size: 60px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  padding: 15px 30px; border-radius: 8px;
+}
+
+.formula-op {
+  font-family: var(--font-display); font-size: 80px; color: var(--slate);
+}
+
+.formula-result {
+  font-family: var(--font-display); font-size: 80px;
+  text-shadow: 0 0 30px var(--cyan-glow);
+}
+
+/* ═══════════════════════════════════════════
+   SCENE 4 — STEP 02: Find Viral Questions
+   Duration: 0:15–0:20
+   ═══════════════════════════════════════════ */
+
+#s4-step-badge {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 26px; color: var(--orange);
+  border: 1px solid var(--orange); padding: 6px 20px; border-radius: 4px;
+  letter-spacing: 4px; opacity: 0; margin-bottom: 20px;
+}
+
+#s4-title {
+  font-family: var(--font-display); font-size: 110px; line-height: 0.9;
+  color: var(--white); margin-bottom: 40px; opacity: 0;
+}
+
+#s4-metric-row {
+  display: flex; gap: 30px; margin-bottom: 40px; opacity: 0;
+}
+
+.metric-card {
+  flex: 1;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: 36px 30px; text-align: center;
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.metric-num {
+  font-family: var(--font-display); font-size: 90px;
+  color: var(--orange);
+  text-shadow: 0 0 30px var(--orange-glow);
+}
+
+.metric-label {
+  font-family: var(--font-mono); font-size: 26px; color: var(--slate);
+  letter-spacing: 2px; margin-top: 8px;
+}
+
+#s4-example-q {
+  font-family: var(--font-body); font-size: 38px; font-weight: 600;
+  color: var(--white); line-height: 1.4;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card); padding: 30px 40px;
+  margin-bottom: 30px; opacity: 0;
+}
+
+#s4-arrow {
+  font-family: var(--font-display); font-size: 48px;
+  color: var(--cyan); letter-spacing: 4px; opacity: 0;
+  text-shadow: 0 0 20px var(--cyan-glow);
+}
+
+/* ═══════════════════════════════════════════
+   SCENE 5 — STEP 03: Double Down on Winners
+   Duration: 0:20–0:25
+   ═══════════════════════════════════════════ */
+
+#s5-step-badge {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 26px; color: var(--yellow);
+  border: 1px solid var(--yellow); padding: 6px 20px; border-radius: 4px;
+  letter-spacing: 4px; opacity: 0; margin-bottom: 20px;
+}
+
+#s5-title {
+  font-family: var(--font-display); font-size: 110px; line-height: 0.9;
+  color: var(--white); margin-bottom: 50px; opacity: 0;
+}
+
+#s5-graph-wrap {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: 26px 34px; margin-bottom: 28px;
+  backdrop-filter: blur(var(--glass-blur));
+  opacity: 0;
+}
+
+#s5-bar-row {
+  display: flex; align-items: flex-end; gap: 30px; height: 150px;
+}
+
+.bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: 1; }
+
+.bar {
+  width: 100%; border-radius: 8px 8px 0 0;
+  background: rgba(255,255,255,0.12);
+  transition: height 0.8s ease;
+}
+
+.b1 { height: 60px; }
+.b2 { height: 90px; }
+.b3 { height: 0px; /* animated to 180px */ }
+.b4 { height: 70px; }
+
+.winner-bar {
+  background: linear-gradient(180deg, var(--cyan), rgba(0,212,255,0.3));
+  box-shadow: 0 0 20px rgba(0,212,255,0.4);
+}
+
+.bar-label {
+  font-family: var(--font-mono); font-size: 22px; color: var(--slate);
+  text-align: center; white-space: nowrap;
+}
+
+#s5-insight {
+  font-family: var(--font-body); font-size: 36px; font-weight: 600;
+  color: var(--slate); font-style: italic;
+  text-align: center; opacity: 0;
+}
+
+/* ═══════════════════════════════════════════
+   SCENE 6 — CTA / Personal Brand
+   Duration: 0:25–0:29
+   ═══════════════════════════════════════════ */
+
+#s6 {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+}
+
+#s6-bg-glow {
+  position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,212,255,0.12) 0%, transparent 65%);
+  opacity: 0;
+}
+
+#s6-label {
+  font-family: var(--font-mono); font-size: 32px; color: var(--slate);
+  letter-spacing: 8px; margin-bottom: 10px; opacity: 0;
+}
+
+#s6-hero {
+  font-family: var(--font-display); font-size: 160px; line-height: 0.85;
+  color: var(--white); margin-bottom: 20px; opacity: 0;
+}
+
+#s6-sub {
+  font-family: var(--font-body); font-size: 40px; font-weight: 600;
+  color: var(--slate); margin-bottom: 70px; opacity: 0;
+}
+
+#s6-cta-btn {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--cyan); color: #000;
+  font-family: var(--font-body); font-weight: 900; font-size: 34px;
+  padding: 26px 60px; border-radius: var(--radius-pill);
+  letter-spacing: 1px;
+  box-shadow: 0 8px 40px rgba(0,212,255,0.4);
+  opacity: 0;
+}
+
+#s6-arrow {
+  display: inline-block; font-size: 40px;
+  animation: arrow-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes arrow-pulse {
+  from { transform: translateY(0); }
+  to   { transform: translateY(8px); }
+}
+
+#s6-bonus {
+  margin-top: 30px;
+  font-family: var(--font-body); font-size: 30px; color: var(--slate);
+  opacity: 0;
+}
+
+/* ═══════════════════════════════
+   CAPTION SYSTEM (Lower Third)
+   ═══════════════════════════════ */
+
+#captions-layer {
+  position: absolute;
+  bottom: 360px; left: 0; right: 0;
+  z-index: 85; pointer-events: none;
+  display: flex; justify-content: center; padding: 0 60px;
+}
+
+#caption-text {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 86px;
+  font-weight: 400;
+  color: var(--white);
+  text-align: center;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.9);
+  max-width: 950px;
+  min-height: 320px;
+}
+
+.caption-line {
+  position: absolute;
+  inset: 0;
+}
+
+#caption-text span {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+#caption-text .cap-cyan,
+#caption-text .accent-cyan {
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0,212,255,0.4);
+}
+
+#caption-text .cap-red,
+#caption-text .accent-red {
+  color: var(--red);
+  text-shadow: 0 0 10px rgba(255,59,59,0.4);
+}
+
+#caption-text .accent-yellow {
+  color: var(--yellow);
+  text-shadow: 0 0 10px rgba(255,214,0,0.4);
+}
+
+#caption-text .accent-orange {
+  color: var(--orange);
+  text-shadow: 0 0 10px rgba(255,140,0,0.4);
+}
+
+/* ═══════════════════════════════
+   FLASH / TRANSITIONS
+   ═══════════════════════════════ */
+
+#flash-white,
+#flash-cyan {
+  position: absolute; inset: 0;
+  z-index: 990; pointer-events: none;
+  opacity: 0;
+}
+
+#flash-white { background: #ffffff; }
+#flash-cyan  { background: var(--cyan); }
+
+#thermal-distortion {
+  position: absolute; inset: 0; z-index: 995; pointer-events: none; opacity: 0;
+  background: linear-gradient(45deg, #ff00ff, #00ffff, #ff0000);
+  mix-blend-mode: color-dodge;
+  filter: blur(40px) contrast(2);
+}

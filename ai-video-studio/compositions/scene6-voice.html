@@ -1,0 +1,53 @@
+<template id="scene6-agitate-concept-template">
+  <div
+    data-composition-id="scene6-agitate-concept"
+    data-start="17" data-width="1080" data-height="1920" data-duration="2"
+  >
+    <div class="s6-layout">
+      <div class="s6-graphic" id="s6-graphic">
+        <svg viewBox="0 0 200 200" class="mic-svg">
+          <path d="M100 30 A30 30 0 0 0 70 60 V100 A30 30 0 0 0 130 100 V60 A30 30 0 0 0 100 30 Z" fill="none" stroke="white" stroke-width="4" />
+          <path d="M60 100 A40 40 0 0 0 140 100" fill="none" stroke="white" stroke-width="4" />
+          <path d="M100 140 V170 M80 170 H120" fill="none" stroke="white" stroke-width="4" />
+        </svg>
+        <div class="waveform">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <svg class="big-x" id="s6-x" viewBox="0 0 200 200">
+          <path id="x-path-1" d="M40 40 L160 160" fill="none" stroke="var(--accent-error)" stroke-width="15" stroke-linecap="round" />
+          <path id="x-path-2" d="M160 40 L40 160" fill="none" stroke="var(--accent-error)" stroke-width="15" stroke-linecap="round" />
+        </svg>
+        <div class="label kinetic-text highlight-yellow">YOUR VOICE</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene6-agitate-concept"] { position: absolute; inset: 0; }
+      .s6-layout { height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 150px; }
+      .s6-graphic { position: relative; width: 450px; text-align: center; opacity: 0; }
+      .mic-svg { width: 100%; opacity: 0.6; }
+      .waveform { display: flex; gap: 10px; justify-content: center; height: 100px; margin-top: -120px; align-items: center; }
+      .bar { width: 8px; height: 100%; background: #fff; border-radius: 4px; }
+      .big-x { position: absolute; inset: 0; z-index: 20; filter: drop-shadow(0 0 30px var(--accent-error)); }
+      #x-path-1, #x-path-2 { stroke-dasharray: 200; stroke-dashoffset: 200; }
+      .label { margin-top: 40px; font-size: 55px; opacity: 0; }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.to('#s6-graphic', { opacity: 1, x: -30, duration: 0.5, ease: "power2.out" }, 0.2);
+        tl.to('#x-path-1', { stroke-dashoffset: 0, duration: 0.3, ease: "power2.inOut" }, 0.6);
+        tl.to('#x-path-2', { stroke-dashoffset: 0, duration: 0.3, ease: "power2.inOut" }, 0.8);
+        tl.to('.label', { opacity: 1, y: -20, duration: 0.4 }, 1.0);
+        
+        // Finite repeat for waveform
+        tl.to('.bar', { scaleY: 0.4, duration: 0.1, repeat: 19, yoyo: true, stagger: 0.05 }, 0);
+
+        tl.set({}, {}, 2);
+        window.__timelines['scene6-agitate-concept'] = tl;
+      })();
+    </script>
+  </div>
+</template>

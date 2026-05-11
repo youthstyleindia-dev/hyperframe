@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #scene5-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-black);
+    }
+    #s5-header-container {
+      position: relative;
+      width: 100%;
+      height: 120px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    #s5-header {
+      font-size: 86px;
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    #blue-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0%;
+      height: 100%;
+      background: var(--accent-electric);
+      z-index: 10;
+    }
+    #header-underline {
+      width: 0%;
+      height: 1.5px;
+      background: var(--accent-electric);
+    }
+    #s5-sub {
+      font-family: var(--font-body);
+      font-size: 20px;
+      color: var(--muted-grey);
+      margin-top: 10px;
+      opacity: 0;
+    }
+
+    .modifier-card {
+      width: 100%;
+      background: var(--card-surface);
+      border: 1px solid rgba(0, 163, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 15px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+    .card-stripe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent-electric);
+    }
+    .card-icon {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--accent-electric);
+      margin-bottom: 5px;
+    }
+    .card-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      margin-bottom: 5px;
+    }
+    .card-sub {
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--muted-grey);
+      margin-bottom: 10px;
+    }
+    .proof-box {
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+    }
+    .bad-text { color: #444444; text-decoration: line-through; }
+    .good-text { color: var(--accent-electric); font-weight: 700; font-size: 13px; }
+    
+    #transform-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+    }
+    #dont-text {
+      color: var(--accent-electric);
+      font-weight: 700;
+      position: relative;
+    }
+    #dont-underline {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent-electric);
+    }
+
+    #prompt-mockup {
+      background: #1A1A2A;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      color: white;
+    }
+    .highlight-blue { color: var(--accent-electric); }
+    .gold-star { color: var(--accent-gold); font-size: 20px; position: absolute; right: 20px; top: 20px; transform: rotate(-3deg); }
+  </style>
+
+  <div id="scene5-container">
+    <div id="s5-header-container">
+      <div id="blue-bar"></div>
+      <div id="s5-header" class="bebas">HERE'S THE FIX.</div>
+    </div>
+    <div id="header-underline"></div>
+    <div id="s5-sub">3 modifiers. Start here.</div>
+
+    <!-- CARD 1 -->
+    <div id="card1" class="modifier-card">
+      <div class="card-stripe"></div>
+      <div class="card-icon">01</div>
+      <div class="card-title">SHORT. PUNCHY. SENTENCES.</div>
+      <div class="card-sub">One idea. One line. Full stop.</div>
+      <div id="proof1" class="proof-box" style="opacity: 0;">
+        <span class="bad-text">Productivity is about maximizing efficiency...</span>
+        <span style="color: var(--accent-electric); margin: 0 5px;">→</span>
+        <span class="good-text">Work smarter. Ship faster.</span>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div id="card2" class="modifier-card">
+      <div class="card-stripe"></div>
+      <div class="card-icon">02</div>
+      <div class="card-title">USE CONTRACTIONS.</div>
+      <div id="transform-area">
+        <span id="do-not-text" style="color: #666666; position: relative;">do not<span id="do-not-strike" style="position: absolute; left: 0; top: 50%; width: 0%; height: 1px; background: #FF3030;"></span></span>
+        <span id="arrow-card2" style="opacity: 0; color: var(--accent-electric);">→</span>
+        <span id="dont-text"></span>
+        <div id="dont-underline"></div>
+      </div>
+      <div class="card-sub" style="margin-top: 10px;">Sound human. Not like a legal doc.</div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div id="card3" class="modifier-card">
+      <div class="card-stripe"></div>
+      <div class="card-icon">03</div>
+      <div class="card-title">GIVE IT YOUR TONE.</div>
+      <div class="card-sub">Add 3 words about how you sound.</div>
+      <div id="prompt-mockup">
+        ...write in my voice: <span class="highlight-blue">direct, punchy, no fluff</span>
+      </div>
+      <div class="gold-star">★</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines['scene5_fix'] = tl;
+
+      // Header Sweep
+      tl.to('#blue-bar', { width: '100%', duration: 0.25, ease: "power2.inOut" }, 0);
+      tl.set('#s5-header', { opacity: 1 }, 0.25);
+      tl.to('#blue-bar', { left: '100%', duration: 0.25, ease: "power2.inOut" }, 0.25);
+      tl.to('#header-underline', { width: '100%', duration: 0.3 }, 0.3);
+      tl.to('#s5-sub', { opacity: 1, duration: 0.4 }, 0.5);
+
+      // Card 1
+      tl.from('#card1', { y: 45, opacity: 0, duration: 0.28, ease: "back.out(1.3)" }, 1.0);
+      tl.to('#proof1', { opacity: 1, duration: 0.3 }, 1.3);
+      tl.to('#card1', { boxShadow: "0 0 12px rgba(0, 163, 255, 0.3)", duration: 1.1, yoyo: true, repeat: -1 }, 1.0);
+
+      // Card 2
+      tl.from('#card2', { y: 45, opacity: 0, duration: 0.28, ease: "back.out(1.3)" }, 2.0);
+      tl.to('#do-not-strike', { width: '100%', duration: 0.3 }, 2.6);
+      tl.to('#arrow-card2', { opacity: 1, duration: 0.2 }, 2.9);
+      tl.to('#dont-text', { duration: 0.2, text: "don't" }, 3.1);
+      tl.to('#dont-underline', { width: '100%', duration: 0.3 }, 3.3);
+
+      // Card 3
+      tl.from('#card3', { y: 45, opacity: 0, duration: 0.28, ease: "back.out(1.3)" }, 3.2);
+
+      // Final Pulse
+      tl.to('.modifier-card', { scale: 1.02, duration: 0.15, yoyo: true, repeat: 1 }, 4.0);
+
+      // Transition Out
+      tl.to('.modifier-card', { y: -80, opacity: 0, duration: 0.3, stagger: 0.05 }, 5.6);
+      tl.to('#s5-header-container, #header-underline, #s5-sub', { opacity: 0, duration: 0.3 }, 5.6);
+
+    })();
+  </script>
+</template>

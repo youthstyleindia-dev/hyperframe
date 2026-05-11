@@ -1,0 +1,77 @@
+<template id="scene5-diagnosis-template">
+  <div
+    data-composition-id="scene5-diagnosis"
+    data-start="15" data-width="1080" data-height="1920" data-duration="7"
+  >
+    <div class="s5-layout">
+      <!-- Blueprint Scene 5: Blame Flip (15-17s) -->
+      <div class="s5-you" id="s5-you">
+        <h2 class="white">The problem is not the AI,</h2>
+        <h1 class="yellow huge">it is YOU,</h1>
+        <div class="you-graphic" id="s5-you-graphic">
+          <div class="silhouette">👤</div>
+          <div class="red-arrow">⤵</div>
+        </div>
+      </div>
+
+      <!-- Blueprint Scene 6: Voice Concept (17-19s) -->
+      <div class="s5-voice" id="s5-voice">
+        <h2 class="white">because you are not giving it</h2>
+        <h1 class="yellow">YOUR VOICE.</h1>
+        <div class="mic-icon" id="s5-mic">🎤</div>
+      </div>
+
+      <!-- Blueprint Scene 7: Everyone Else (19-22s) -->
+      <div class="s5-everyone" id="s5-everyone">
+        <h2 class="white">And without your voice,</h2>
+        <h2 class="white">it sounds like</h2>
+        <h1 class="white-dim">EVERYONE ELSE.</h1>
+        <div class="crowd-row">👤👤👤👤👤</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene5-diagnosis"] {
+        position: absolute; inset: 0;
+        padding: 80px; pointer-events: none;
+      }
+      .s5-layout { position: relative; width: 100%; height: 100%; }
+      .white { font-family: 'Outfit', sans-serif; font-weight: 900; color: #fff; font-size: 50px; margin: 0; }
+      .yellow { font-family: 'Outfit', sans-serif; font-weight: 900; color: #FFD600; font-size: 80px; margin: 0; }
+      .huge { font-size: 150px; text-shadow: 0 0 50px rgba(255, 214, 0, 0.4); }
+      .white-dim { font-family: 'Outfit', sans-serif; font-weight: 900; color: #fff; font-size: 100px; opacity: 0.6; }
+
+      .s5-you { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .you-graphic { position: absolute; left: 100px; top: 400px; font-size: 200px; }
+      .red-arrow { color: #FF3B3B; position: absolute; top: -50px; left: 50px; }
+
+      .s5-voice { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .mic-icon { font-size: 200px; color: #FFD600; border: 5px solid #FFD600; border-radius: 50%; padding: 40px; margin-top: 40px; }
+
+      .s5-everyone { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .crowd-row { font-size: 80px; color: #555; margin-top: 40px; }
+    </style>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // 15-17s: You
+        tl.to('#s5-you', { opacity: 1, scale: 1.1, duration: 0.4 }, 0);
+        tl.to('#s5-you-graphic', { x: 20, repeat: -1, yoyo: true, duration: 0.5 }, 0);
+        tl.to('#s5-you', { opacity: 0, duration: 0.3 }, 1.9);
+
+        // 17-19s: Voice
+        tl.to('#s5-voice', { opacity: 1, scale: 1.1, duration: 0.4 }, 2.0);
+        tl.to('#s5-mic', { scale: 1.1, repeat: -1, yoyo: true, duration: 0.5 }, 2.0);
+        tl.to('#s5-voice', { opacity: 0, duration: 0.3 }, 3.9);
+
+        // 19-22s: Everyone Else
+        tl.to('#s5-everyone', { opacity: 1, y: -20, duration: 0.5 }, 4.0);
+
+        tl.set({}, {}, 7);
+        window.__timelines['scene5-diagnosis'] = tl;
+      })();
+    </script>
+  </div>
+</template>

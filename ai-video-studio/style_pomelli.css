@@ -1,0 +1,108 @@
+/* Google Labs Aesthetic - Pomelli */
+:root {
+  --google-blue: #4285F4;
+  --google-red: #EA4335;
+  --google-yellow: #FBBC04;
+  --google-green: #34A853;
+  --google-white: #FFFFFF;
+  --google-black: #000000;
+  --google-grey: #5f6368;
+  --deepmind-purple: #8e24aa;
+  
+  --font-family: 'Google Sans', 'Product Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--google-white);
+  color: var(--google-black);
+  font-family: var(--font-family);
+  overflow: hidden;
+  width: 1080px;
+  height: 1350px;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--google-white);
+}
+
+.scene-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 10;
+}
+
+.depth-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#atmosphere {
+  z-index: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0%, rgba(240,240,240,0.2) 100%);
+}
+
+/* UI Elements */
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.google-button {
+  background: var(--google-blue);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-weight: 500;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Typography */
+h1 { font-size: 84px; font-weight: 700; letter-spacing: -2px; }
+h2 { font-size: 48px; font-weight: 600; }
+p { font-size: 24px; line-height: 1.4; }
+
+.text-overlay {
+  position: absolute;
+  bottom: 100px;
+  width: 100%;
+  text-align: center;
+  z-index: 100;
+}
+
+.step-label {
+  color: var(--google-blue);
+  font-weight: 700;
+  font-size: 32px;
+  margin-bottom: 8px;
+}

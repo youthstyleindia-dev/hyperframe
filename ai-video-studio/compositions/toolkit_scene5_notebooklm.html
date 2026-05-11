@@ -1,0 +1,179 @@
+<template id="scene5-notebooklm-template">
+  <div
+    data-composition-id="scene5-notebooklm"
+    data-start="20" data-width="1080" data-height="1920" data-duration="10"
+  >
+    <div class="nb-layout">
+      <!-- Floating Terminal UI -->
+      <div class="nb-terminal" id="nb-terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots"><span></span><span></span><span></span></div>
+          <span class="terminal-title">notebooklm-py -- v1.2.0</span>
+        </div>
+        <div class="terminal-body">
+          <div class="code-line" id="line-1">> notebooklm source add-research "AI Agents"</div>
+          <div class="code-line" id="line-2">> notebooklm generate audio --wait</div>
+          <div class="code-line highlight" id="line-3">STATUS: RESEARCH_AGENT_ACTIVE [READY]</div>
+          <div class="cursor" id="nb-cursor"></div>
+        </div>
+      </div>
+
+      <!-- Floating Badges -->
+      <div class="nb-badges">
+        <div class="nb-badge" id="badge-pdf">PDF</div>
+        <div class="nb-badge" id="badge-url">URL</div>
+        <div class="nb-badge" id="badge-yt">YOUTUBE</div>
+      </div>
+
+      <!-- Main Headline -->
+      <div class="nb-headline" id="nb-headline">
+        FULL RESEARCH<br>
+        <span class="cyan-text">AUTONOMY</span>
+      </div>
+    </div>
+
+    <style>
+      :root {
+        --nb-cyan: #00F0FF;
+        --nb-glass: rgba(255, 255, 255, 0.05);
+        --nb-border: rgba(0, 240, 255, 0.3);
+      }
+
+      [data-composition-id="scene5-notebooklm"] {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.05), transparent);
+        font-family: 'Inter', sans-serif;
+      }
+
+      .nb-layout {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding-bottom: 150px;
+      }
+
+      .nb-terminal {
+        width: 900px;
+        background: var(--nb-glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--nb-border);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        opacity: 0;
+        transform: translateY(100px) rotateX(20deg);
+      }
+
+      .terminal-header {
+        background: rgba(0, 240, 255, 0.1);
+        padding: 15px 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border-bottom: 1px solid var(--nb-border);
+      }
+
+      .terminal-dots { display: flex; gap: 8px; }
+      .terminal-dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--nb-cyan); opacity: 0.5; }
+      .terminal-title { font-family: 'Roboto Mono', monospace; font-size: 14px; color: var(--nb-cyan); opacity: 0.8; }
+
+      .terminal-body {
+        padding: 40px;
+        min-height: 300px;
+        position: relative;
+        font-family: 'Roboto Mono', monospace;
+      }
+
+      .code-line {
+        font-size: 32px;
+        color: #fff;
+        margin-bottom: 20px;
+        opacity: 0;
+        white-space: nowrap;
+      }
+
+      .code-line.highlight { color: var(--nb-cyan); font-weight: 700; margin-top: 40px; }
+
+      .cursor {
+        position: absolute;
+        width: 15px;
+        height: 35px;
+        background: var(--nb-cyan);
+        opacity: 0;
+      }
+
+      .nb-badges {
+        position: absolute;
+        top: 200px;
+        display: flex;
+        gap: 20px;
+      }
+
+      .nb-badge {
+        padding: 10px 25px;
+        background: var(--nb-glass);
+        border: 1px solid var(--nb-border);
+        border-radius: 50px;
+        color: var(--nb-cyan);
+        font-weight: 700;
+        letter-spacing: 2px;
+        opacity: 0;
+      }
+
+      .nb-headline {
+        margin-top: 60px;
+        text-align: center;
+        font-family: 'Bebas Neue', cursive;
+        font-size: 120px;
+        line-height: 0.9;
+        color: #fff;
+        opacity: 0;
+      }
+
+      .cyan-text {
+        color: var(--nb-cyan);
+        text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+      }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        // 1. Entrance
+        tl.to('#nb-terminal', { opacity: 1, y: 0, rotateX: 0, duration: 1, ease: "expo.out" }, 0);
+        tl.to('#nb-headline', { opacity: 1, y: -20, duration: 0.8, ease: "power2.out" }, 0.4);
+
+        // 2. Typing Sequence
+        tl.to('#nb-cursor', { opacity: 1, duration: 0.1 }, 0.8);
+        tl.to('#line-1', { opacity: 1, duration: 0.05 }, 1.0);
+        tl.to('#nb-cursor', { x: 750, duration: 0.8, ease: "power1.inOut" }, 1.0);
+        
+        tl.to('#line-2', { opacity: 1, duration: 0.05 }, 2.0);
+        tl.to('#nb-cursor', { x: 600, y: 60, duration: 0.5 }, 2.0);
+
+        tl.to('#line-3', { opacity: 1, scale: 1.1, duration: 0.4, ease: "back.out(2)" }, 3.0);
+        tl.to('#nb-cursor', { opacity: 0, duration: 0.2 }, 3.0);
+
+        // 3. Badges Pop-in
+        const badges = ['#badge-pdf', '#badge-url', '#badge-yt'];
+        badges.forEach((id, i) => {
+          tl.fromTo(id, 
+            { scale: 0, opacity: 0, rotate: -20 },
+            { scale: 1, opacity: 1, rotate: 0, duration: 0.5, ease: "back.out(1.7)" },
+            3.5 + (i * 0.2)
+          );
+        });
+
+        // 4. Subtle Drift
+        tl.to('#nb-terminal', { y: -20, duration: 2, ease: "sine.inOut", repeat: -1, yoyo: true }, 1);
+
+        window.__timelines['scene5-notebooklm'] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,29 @@
+<template>
+  <div id="scene9_step1" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">STEP 01</div>
+    
+    <div class="flex-col" style="align-items: center; width: 100%; text-align: center;">
+      <div style="width: 100px; height: 100px; background: #8B5CF6; border-radius: 20px; display: flex; justify-content: center; align-items: center; margin-bottom: 40px; color: white; font-family: var(--font-sans); font-size: 48px; font-weight: 800;">1</div>
+      
+      <div class="serif-text" style="margin-bottom: 40px;">Write in...</div>
+      <div class="flex-col" style="gap: 10px;">
+        <div class="hero-word" style="font-size: 80px;">short,</div>
+        <div class="hero-word" style="font-size: 80px;">punchy</div>
+        <div class="hero-word" style="font-size: 80px;">sentences.</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene9_step1'] = tl;
+
+    tl.from('#scene9_step1', { opacity: 0, duration: 0.5 })
+      .from('.scene-layer > div:nth-child(2) > div:first-child', { scale: 0, rotation: -45, duration: 0.6, ease: "back.out(1.7)" })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.hero-word', { x: -30, opacity: 0, duration: 0.5, stagger: 0.2, ease: "power2.out" }, "-=0.4");
+  })();
+</script>

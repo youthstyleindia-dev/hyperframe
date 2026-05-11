@@ -1,0 +1,47 @@
+<template>
+  <div id="scene6-container" style="position: relative; width: 100%; height: 100%; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+    
+    <div id="phone-container" style="position: relative; width: 500px; height: 900px; background: #000; border-radius: 40px; padding: 10px; box-shadow: 0 30px 60px rgba(0,0,0,0.3);">
+      <div id="phone-screen" style="width: 100%; height: 100%; background: #fff; border-radius: 30px; overflow: hidden; position: relative;">
+        <img id="static-post" src="assets/platform_assets.png" style="width: 100%; clip-path: inset(0 66% 0 0); transform: scale(1.5);">
+        
+        <!-- Floating Elements to animate -->
+        <div id="float-text" style="position: absolute; top: 100px; left: 50%; transform: translateX(-50%); font-weight: 700; font-size: 40px; color: white; text-shadow: 0 4px 10px rgba(0,0,0,0.5); opacity: 0;">FRESH BAKE</div>
+      </div>
+    </div>
+
+    <div id="animate-btn" class="google-button" style="margin-top: 40px; background: var(--google-blue); font-size: 32px; padding: 20px 60px;">ANIMATE</div>
+
+    <div id="veo-badge-wrap" style="position: absolute; bottom: 100px; right: 50px; opacity: 0; transform: translateX(100px);">
+      <img src="assets/veo_badge.png" style="width: 250px;">
+    </div>
+
+    <div class="text-overlay">
+      <div id="animate-label" class="step-label" style="opacity: 0;">ANIMATE</div>
+      <p id="veo-caption" style="opacity: 0; color: var(--deepmind-purple);">Powered by Veo 3.1</p>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene6_animate'] = tl;
+
+      tl.from('#phone-container', { y: 1000, duration: 1, ease: "power3.out" }, 0.5)
+        .to('#animate-label', { opacity: 1, duration: 0.5 }, 1)
+        .to('#animate-btn', { scale: 0.9, duration: 0.1, repeat: 1, yoyo: true }, 2.5)
+        .to('#animate-btn', { opacity: 0, scale: 0, duration: 0.3 }, 2.7)
+        
+        // Animation starts
+        .to('#static-post', { scale: 1.8, duration: 4, ease: "sine.inOut", repeat: -1, yoyo: true }, 3)
+        .to('#float-text', { opacity: 1, y: -20, duration: 1, ease: "back.out" }, 3.5)
+        .to('#float-text', { y: 20, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut" }, 4.5)
+        
+        // Veo Badge
+        .to('#veo-badge-wrap', { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 5)
+        .to('#veo-caption', { opacity: 1, duration: 0.5 }, 6);
+    })();
+  </script>
+</template>

@@ -1,0 +1,155 @@
+/* 
+   TOOLKIT MASTER DESIGN SYSTEM 
+   Futuristic ByteDance Aesthetic - Premium AI Toolkit Reel
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700;900&display=swap');
+
+:root {
+  /* Futuristic Palette */
+  --bg-deep: #050505;
+  --bg-darker: #0a0a0a;
+  --neon-cyan: #00F0FF;
+  --neon-pink: #FF00E5;
+  --glass-white: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Global Settings */
+  --safe-margin: 100px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-deep);
+  color: white;
+  font-family: var(--font-body);
+  overflow: hidden;
+  width: 1080px;
+  height: 1920px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+}
+
+/* Atmospheric Effects */
+#grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: center center;
+  perspective: 1000px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Scene Layers */
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-margin);
+  opacity: 0;
+}
+
+/* Typography Utility Classes */
+.hero-text {
+  font-family: var(--font-display);
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to bottom, #fff 0%, #aaa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sub-text {
+  font-family: var(--font-body);
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+}
+
+.neon-text {
+  text-shadow: 0 0 20px var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+/* Glass UI Elements */
+.glass-card {
+  background: var(--glass-white);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 60px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: 0.5s;
+}
+
+/* Asset Placeholders */
+.ai-asset {
+  width: 100%;
+  height: 600px;
+  background: #111;
+  border-radius: 12px;
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Glitch FX */
+.glitch-text {
+  position: relative;
+}
+
+/* Scrubber / Progress Bar */
+#progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: var(--neon-cyan);
+  width: 0%;
+  z-index: 1000;
+}

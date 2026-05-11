@@ -1,0 +1,39 @@
+<template>
+  <div id="scene7_cta" class="scene-layer" style="justify-content: center; align-items: center; text-align: center; background: var(--bg-void);">
+    <!-- Stripe-style Notification -->
+    <div class="notification-stripe spring-pop" style="animation-delay: 2s; opacity: 0;">
+      Modifier Library Downloaded.
+    </div>
+
+    <!-- 3D Mockup Image -->
+    <img src="../modifier_library_mockup_1778146407371.png" class="antigravity-float glow-blue" id="cta-mockup" style="width: 500px; height: auto; border-radius: 20px; box-shadow: 0 30px 100px rgba(0,0,0,0.8);">
+    
+    <div style="margin-top: 40px;">
+      <div class="headline-text" style="color: var(--text-white); font-size: 80px;">50 MODIFIER</div>
+      <div class="hero-word" style="color: var(--text-white); font-size: 100px;">LIBRARY</div>
+    </div>
+
+    <div style="position: absolute; bottom: 80px; right: 80px; font-family: var(--font-body); color: var(--text-slate); opacity: 0.6; font-size: 32px;">
+      @FOUNDER_HANDLE
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene7_cta'] = tl;
+
+    tl.from('#scene7_cta', { opacity: 0, duration: 0.5 })
+      .from('#cta-icon', { scale: 0, opacity: 0, duration: 1, ease: "back.out(1.7)" }, 0.2)
+      .from('.headline-text', { y: 20, opacity: 0, duration: 0.6, ease: "power2.out" }, 0.5)
+      .from('.hero-word', { y: 20, opacity: 0, duration: 0.6, ease: "power2.out" }, 0.7)
+      .to('#cta-icon', { 
+        filter: "drop-shadow(0 0 30px rgba(91, 140, 255, 0.8))", 
+        duration: 2, 
+        repeat: -1, 
+        yoyo: true 
+      }, 1.2);
+  })();
+</script>

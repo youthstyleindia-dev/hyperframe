@@ -1,0 +1,12 @@
+<template>
+  <div id="captions-disabled"></div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['captions'] = tl;
+    tl.set({}, {}, 33);
+  })();
+</script>

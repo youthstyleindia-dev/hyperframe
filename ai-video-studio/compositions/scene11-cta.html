@@ -1,0 +1,77 @@
+<template id="scene11-cta-template">
+  <div
+    data-composition-id="scene11-cta"
+    data-start="28" data-width="1080" data-height="1920" data-duration="12"
+  >
+    <div class="s11-layout">
+      <div class="s11-beat-a" id="s11-beat-a">
+        <div class="s11-caption-a">
+          <div class="line white">I'll send you my full</div>
+          <div class="line kinetic-text highlight-yellow library-text">50-MODIFIER LIBRARY</div>
+        </div>
+        <div class="s11-product" id="s11-book">
+          <div class="book-cover">
+            <div class="book-title kinetic-text">MODIFIER<br>GUIDE</div>
+            <div class="book-badge">FREE</div>
+          </div>
+          <div class="paper-plane" id="s11-plane">✈</div>
+        </div>
+      </div>
+
+      <div class="s11-beat-b" id="s11-beat-b">
+        <div class="s11-caption-b">
+          <div class="line white">Fix your content</div>
+          <div class="line kinetic-text highlight-yellow instantly-text" id="s11-instantly">INSTANTLY.</div>
+        </div>
+        <div class="cta-panel" id="s11-panel">
+          <div class="cta-top">
+            <span class="pulse-dot"></span>
+            COMMENT "FIX"
+          </div>
+          <div class="cta-bottom">I'LL DM YOU THE LINK ✈</div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene11-cta"] { position: absolute; inset: 0; }
+      .s11-layout { position: relative; width: 100%; height: 100%; }
+      .s11-beat-a { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 400px; }
+      .s11-caption-a { text-align: center; margin-bottom: 60px; }
+      .s11-caption-a .white { font-family: var(--font-display); font-size: 50px; }
+      .library-text { font-size: 85px; margin-top: 10px; }
+      .s11-product { position: absolute; top: 15%; left: 80px; width: 380px; height: 550px; perspective: 1000px; opacity: 0; }
+      .book-cover { width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1F, #050508); border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 50px 100px rgba(0,0,0,0.8); transform: rotateY(-25deg); }
+      .book-title { font-size: 45px; color: #fff; text-align: center; border: 2px solid var(--accent-solution); padding: 20px; }
+      .book-badge { position: absolute; top: 20px; right: 20px; background: var(--accent-solution); padding: 5px 15px; font-weight: 900; font-size: 20px; border-radius: 5px; }
+      .paper-plane { position: absolute; bottom: 50px; right: -60px; font-size: 100px; opacity: 0; }
+      .s11-beat-b { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .s11-caption-b { text-align: center; margin-bottom: 40px; }
+      .s11-caption-b .white { font-family: var(--font-display); font-size: 50px; }
+      .instantly-text { font-size: 220px; line-height: 0.8; letter-spacing: -10px; }
+      .cta-panel { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--accent-solution); padding: 60px; text-align: center; transform: translateY(100%); box-shadow: 0 -20px 80px rgba(0,0,0,0.5); }
+      .cta-top { font-family: var(--font-display); font-weight: 900; font-size: 90px; color: #fff; }
+      .cta-bottom { font-family: var(--font-display); font-weight: 700; font-size: 40px; color: rgba(255,255,255,0.8); margin-top: 10px; }
+      .pulse-dot { display: inline-block; width: 30px; height: 30px; background: var(--accent-problem); border-radius: 50%; margin-right: 20px; vertical-align: middle; }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo('#s11-book', { x: -200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, 0.2);
+        tl.fromTo('#s11-plane', { x: -50, opacity: 0 }, { x: 300, y: -200, opacity: 1, duration: 2, ease: "sine.inOut" }, 1.5);
+        tl.to('#s11-beat-a', { opacity: 0, duration: 0.5 }, 4.5);
+        tl.to('#s11-beat-b', { opacity: 1, duration: 0.5 }, 5.0);
+        tl.to('#s11-panel', { translateY: 0, duration: 0.8, ease: "power2.out" }, 5.0);
+        tl.fromTo('#s11-instantly', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, 5.5);
+        
+        // Finite repeat (6 repeats over 6 seconds)
+        tl.to('.pulse-dot', { scale: 1.4, opacity: 0, duration: 1, repeat: 5 }, 6.0);
+
+        tl.set({}, {}, 12);
+        window.__timelines['scene11-cta'] = tl;
+      })();
+    </script>
+  </div>
+</template>

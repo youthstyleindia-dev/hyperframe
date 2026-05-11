@@ -1,0 +1,49 @@
+<template>
+  <div id="scene3-container" style="position: relative; width: 100%; height: 100%; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;">
+    
+    <!-- Prompt Box -->
+    <div id="prompt-card" class="card" style="width: 800px; padding: 40px; transform: translateY(0);">
+      <h3 style="color: var(--google-grey); margin-bottom: 20px; font-size: 24px;">Describe your campaign</h3>
+      <div style="background: #f8f9fa; border: 1px solid #ddd; border-radius: 12px; padding: 20px; min-height: 120px; font-size: 28px; color: #202124;">
+        <span id="prompt-text"></span><span id="prompt-cursor" style="width: 2px; height: 32px; background: var(--google-blue); margin-left: 2px; display: inline-block; vertical-align: middle;"></span>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
+        <div id="generate-btn" class="google-button" style="font-size: 24px;">Generate</div>
+      </div>
+    </div>
+
+    <!-- Campaign Cards -->
+    <div id="campaign-deck" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none;">
+      <div id="card-wrap" style="position: relative; width: 600px; height: 800px;">
+        <img class="deck-card" src="assets/campaign_cards.png" style="position: absolute; width: 100%; border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); z-index: 5;">
+        <div class="deck-card" style="position: absolute; width: 100%; height: 100%; background: #eee; border-radius: 24px; transform: rotate(-5deg); z-index: 4;"></div>
+        <div class="deck-card" style="position: absolute; width: 100%; height: 100%; background: #ddd; border-radius: 24px; transform: rotate(5deg); z-index: 3;"></div>
+      </div>
+    </div>
+
+    <div class="text-overlay">
+      <div id="step2-label" class="step-label" style="opacity: 0;">STEP 2: DESCRIBE</div>
+      <p id="tailored-caption" style="opacity: 0; color: var(--google-blue);">Tailored to your brand.</p>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const tl = gsap.timeline();
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene3_generator'] = tl;
+
+      gsap.to('#prompt-cursor', { opacity: 0, duration: 0.5, repeat: -1, yoyo: true });
+
+      tl.to('#step2-label', { opacity: 1, duration: 0.5 }, 0.5)
+        .to('#prompt-text', { text: "Promote my new product launch.", duration: 2, ease: "none" }, 1)
+        .to('#generate-btn', { scale: 1.1, repeat: 3, yoyo: true, duration: 0.4 }, 3.5)
+        .to('#prompt-card', { y: -1500, duration: 1, ease: "power3.in" }, 5)
+        .to('#campaign-deck', { opacity: 1, duration: 0.5 }, 5.5)
+        .from('.deck-card', { scale: 0.5, rotation: 0, opacity: 0, duration: 0.8, stagger: 0.2, ease: "back.out(1.7)" }, 5.6)
+        .to('#tailored-caption', { opacity: 1, duration: 0.5 }, 7)
+        .to('#card-wrap', { scale: 1.5, duration: 1.5, ease: "power2.inOut" }, 10);
+    })();
+  </script>
+</template>

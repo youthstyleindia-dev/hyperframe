@@ -1,0 +1,48 @@
+<template>
+  <div id="scene3_kling" class="scene-layer">
+    <div class="sub-text neon-text" style="font-size: 32px; margin-bottom: 20px;">01. CONSISTENCY</div>
+    <div class="hero-text" style="font-size: 120px; line-height: 1;">KLING AI</div>
+    
+    <div class="glass-card" style="margin-top: 60px; width: 100%; height: 800px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="font-family: var(--font-display); color: var(--neon-cyan); font-size: 24px; letter-spacing: 0.2em;">SYSTEM: GENERATING...</div>
+      
+      <!-- Placeholder for Kling Video -->
+      <div id="kling-video-frame" class="ai-asset" style="height: 500px; border: 1px solid rgba(0,240,255,0.2);">
+        [INSERT KLING RENDER]
+      </div>
+
+      <div style="font-size: 28px; opacity: 0.7; font-weight: 300; line-height: 1.4;">
+        "Hyper-real consistency across 10-second clips. The new gold standard for AI cinematography."
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene3_kling'] = tl;
+
+    tl.to('#scene3_kling', { opacity: 1, duration: 0.5 });
+    
+    tl.from('.hero-text', { x: -100, opacity: 0, duration: 0.8, ease: 'power4.out' });
+    tl.from('.glass-card', { 
+      y: 100, 
+      opacity: 0, 
+      rotationX: 20,
+      duration: 1, 
+      ease: 'expo.out' 
+    }, "-=0.5");
+
+    tl.from('#kling-video-frame', {
+      scaleY: 0,
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power2.inOut'
+    }, "-=0.3");
+
+    // Exit
+    tl.to('#scene3_kling', { opacity: 0, x: 100, duration: 0.5 }, 3.5);
+  })();
+</script>

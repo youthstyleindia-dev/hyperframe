@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CHRONOS - Presentation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&amp;family=Newsreader:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#11002d",
+                    "surface": "#fcf9f2",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "secondary-fixed-dim": "#dfc38b",
+                    "secondary-fixed": "#fcdfa5",
+                    "primary-fixed": "#e5e2e1",
+                    "outline": "#747878",
+                    "secondary-container": "#f9dca2",
+                    "tertiary-fixed": "#ecdcff",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container": "#f1eee7",
+                    "secondary": "#705c2d",
+                    "on-secondary-fixed": "#251a00",
+                    "on-primary-container": "#898888",
+                    "background": "#fcf9f2",
+                    "surface-container-high": "#ebe8e1",
+                    "surface-container-low": "#f6f3ec",
+                    "on-secondary-fixed-variant": "#574418",
+                    "on-surface": "#1c1c18",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#5f5e5e",
+                    "tertiary-container": "#2c0f55",
+                    "on-primary-fixed-variant": "#474746",
+                    "primary-container": "#212121",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#977bc5",
+                    "primary": "#0a0a0a",
+                    "outline-variant": "#c4c7c7",
+                    "tertiary-fixed-dim": "#d5baff",
+                    "surface-container-highest": "#e5e2db",
+                    "on-background": "#1c1c18",
+                    "on-secondary-container": "#756031",
+                    "inverse-on-surface": "#f3f0e9",
+                    "on-tertiary-fixed-variant": "#53397d",
+                    "on-primary-fixed": "#1b1c1c",
+                    "on-tertiary-fixed": "#26074f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dcdad3",
+                    "surface-bright": "#fcf9f2",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e5e2db",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#31312c",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-md": "24px",
+                    "stack-lg": "48px",
+                    "stack-sm": "8px",
+                    "safe-margin": "32px"
+            },
+            "fontFamily": {
+                    "serif-sub": [
+                            "Newsreader"
+                    ],
+                    "hero-lg": [
+                            "Epilogue"
+                    ],
+                    "label-caps": [
+                            "Epilogue"
+                    ],
+                    "hero-xl": [
+                            "Epilogue"
+                    ],
+                    "body-reg": [
+                            "Newsreader"
+                    ],
+                    "background-ghost": [
+                            "Epilogue"
+                    ]
+            },
+            "fontSize": {
+                    "serif-sub": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "hero-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "52px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "hero-xl": [
+                            "72px",
+                            {
+                                    "lineHeight": "76px",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-reg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "background-ghost": [
+                            "120px",
+                            {
+                                    "lineHeight": "110px",
+                                    "fontWeight": "900"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.03"/></svg>');
+            background-color: theme('colors.surface');
+        }
+        .cinematic-shadow {
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.1), -10px -10px 40px rgba(255,255,255,0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-col relative antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Ghost Typography Background -->
+<div class="absolute inset-0 z-0 overflow-hidden flex items-center justify-center pointer-events-none opacity-5">
+<h1 class="font-background-ghost text-background-ghost text-on-surface-variant transform -rotate-12 scale-150 whitespace-nowrap">
+            Productivity
+        </h1>
+</div>
+<!-- Cinematic Lighting Gradient -->
+<div class="absolute inset-0 z-0 bg-gradient-to-bl from-surface-container-lowest/40 via-transparent to-surface-container-highest/20 pointer-events-none"></div>
+<!-- Top Left Watch Motif -->
+<div class="absolute -top-12 -left-12 z-10 opacity-40 rotate-12 pointer-events-none">
+<img alt="Vintage pocket watch detail" class="w-48 h-48 object-cover rounded-full mix-blend-multiply grayscale contrast-125" data-alt="A macro shot of an antique brass pocket watch, focusing on the intricate gears and Roman numerals. The lighting is soft and cinematic, highlighting the tactile metal texture. Set against a pure, soft ivory background typical of luxury editorial minimalism, casting a long, gentle shadow to the bottom-left." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf5F02SkkkIKp5Xua06XocKAM6e9g-gIq0_7j87BePW7B2fGzhjHVxovwqaEv8ofS0vUVysXxiUIY5E2qSFLMd3MhjFgRFwb96PqvlqymrLHb4eT4PODqi9QXKjsNIakxrHSPSubyW4K2BAzFIIY0BDZWsuqI8_0YHT9XKYdvaRBVorKmPU1up_B87BFkTLTaRXeIdRr3qE5KZY6Y5oYJAxpoJbqHk3ddkRfBfVfNFsUEeeY5UArismn6AtfBHA1Xm0aL0KfB0-iYI"/>
+</div>
+<!-- Bottom Right Watch Motif -->
+<div class="absolute -bottom-16 -right-16 z-10 opacity-30 -rotate-45 pointer-events-none">
+<img alt="Vintage pocket watch mechanism" class="w-56 h-56 object-cover rounded-full mix-blend-multiply grayscale contrast-125" data-alt="A close-up view of the internal ticking mechanism of a vintage silver pocket watch. Delicate gears and springs are visible in sharp focus. The scene uses cinematic top-right lighting, creating deep atmospheric shadows on a soft, off-white surface, fitting a disciplined luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeRsnC_36A5pXeSK3PHG9B91E3u71cLR-pquzMlofEUB7JxD3lWIKdmRMQxq-rMOpnTxZDI_8uN9g25zaaR4rKHXWyXdEWm-dlL9LUMo1WtmyljDUzS-9E_H-73TGqbiSCt72kFM5aCp7-BmrvO2AXkFDOKvGJNXaHMWspwdazYrumig_eiUkggjzv_hL9WLFWwAp2SpY8HfXfqPvevRKkBeP6oyj4RmbYvhL-sU7T83mNxjeWCFzDUwed1bYV7XqfTTZASV2nchTT"/>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow z-20 relative px-safe-margin py-stack-lg flex flex-col justify-center items-center h-full">
+<!-- Timestamp -->
+<div class="absolute top-stack-lg left-safe-margin z-30 flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">schedule</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Timestamp 0:07</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter w-full max-w-5xl items-center relative">
+<!-- Left Side: Context / Quote -->
+<div class="col-span-1 md:col-span-5 flex flex-col z-30 pt-stack-lg md:pt-0">
+<p class="font-serif-sub text-serif-sub text-on-surface-variant max-w-md leading-relaxed border-l border-outline-variant pl-4 py-2">
+                    "Most creators type, 'write me a caption about productivity',"
+                </p>
+<div class="mt-stack-md flex items-center gap-3">
+<div class="h-[1px] w-12 bg-secondary"></div>
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">The Prompt Problem</span>
+</div>
+</div>
+<!-- Right Side: The Tactile Note -->
+<div class="col-span-1 md:col-span-7 flex justify-end relative mt-stack-lg md:mt-0 z-30">
+<!-- The Paper Card -->
+<div class="bg-surface-container-lowest border border-surface-dim rounded cinematic-shadow p-stack-lg max-w-sm transform rotate-3 hover:rotate-0 transition-transform duration-700 ease-in-out relative group w-full">
+<!-- Staple Motif -->
+<div class="absolute top-4 left-6 w-8 h-1 bg-surface-tint/20 rounded-full shadow-sm -rotate-12"></div>
+<div class="flex flex-col gap-stack-md">
+<div class="w-full flex justify-between items-start text-outline-variant mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span class="font-label-caps text-label-caps">Draft 01</span>
+</div>
+<p class="font-hero-lg text-hero-lg text-primary leading-tight">
+                            write me a caption about productivity
+                        </p>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-surface-variant to-transparent my-stack-sm"></div>
+<div class="flex items-center gap-2 text-error/80 font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">close</span>
+<span>Result: Generic</span>
+</div>
+</div>
+<!-- Subtle Grain Overlay on Card -->
+<div 100%\"="" class="absolute inset-0 rounded pointer-events-none opacity-5 mix-blend-multiply bg-[url('data:image/svg+xml;utf8,&lt;svg width=\" height='\"100%\"' xmlns='\"http://www.w3.org/2000/svg\"'><filter id='\"noise\"'><feturbulence basefrequency='\"1.5\"' numoctaves='\"3\"' stitchtiles='\"stitch\"/' type='\"fractalNoise\"'></feturbulence></filter><rect filter='\"url(%23noise)\"/' height='\"100%\"' width='\"100%\"'>')]"&gt;</rect></div>
+</div>
+<!-- Secondary floating element (depth) -->
+<div class="absolute -bottom-8 -right-4 w-32 h-16 bg-surface-container rounded cinematic-shadow -rotate-6 z-[-1] border border-surface-variant flex items-center justify-center opacity-80">
+<span class="font-body-reg text-body-reg text-on-surface-variant/50 italic">Processing...</span>
+</div>
+</div>
+</div>
+<!-- Page Indicator -->
+<div class="absolute bottom-safe-margin left-safe-margin z-30 flex items-end gap-2">
+<span class="font-hero-lg text-hero-lg text-primary-fixed-dim leading-none">03</span>
+<div class="h-12 w-[1px] bg-outline-variant ml-2"></div>
+</div>
+<!-- Progress Line -->
+<div class="absolute bottom-0 left-safe-margin right-safe-margin h-[2px] bg-surface-variant z-40">
+<div class="h-full w-3/12 bg-secondary opacity-70"></div>
+</div>
+</main>
+</body></html>

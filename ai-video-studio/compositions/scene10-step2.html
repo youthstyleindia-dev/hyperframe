@@ -1,0 +1,77 @@
+<template id="scene10-solution-step2-template">
+  <div
+    data-composition-id="scene10-solution-step2"
+    data-start="26" data-width="1080" data-height="1920" data-duration="2"
+  >
+    <div class="s10-layout">
+      <!-- Elite Comparison: UI Transform -->
+      <div class="s10-card" id="s10-card">
+        <div class="card-num">2</div>
+        <div class="transform-row">
+          <span class="before" id="s10-before">do not</span>
+          <svg class="scribble-arrow" viewBox="0 0 100 40">
+            <path id="s10-arrow-path" d="M10 20 L90 20 M70 10 L90 20 L70 30" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <span class="after highlight-purple kinetic-text" id="s10-after">don't</span>
+          <span class="check" id="s10-check">✓</span>
+        </div>
+        <div class="label">SOUNDS HUMAN</div>
+      </div>
+      
+      <div class="s10-caption">
+        <div class="line white">Use <span class="highlight-purple underline">contractions.</span></div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene10-solution-step2"] { position: absolute; inset: 0; }
+      .s10-layout { 
+        height: 100%; display: flex; flex-direction: column; 
+        align-items: center; justify-content: flex-end; padding-bottom: 400px;
+      }
+      .s10-card { 
+        position: absolute; top: 20%; right: 80px; 
+        width: 650px; background: #111; border-radius: 20px; 
+        padding: 60px; border: 1px solid rgba(255,255,255,0.1); 
+        box-shadow: var(--shadow-premium); transform: rotate(-1deg); opacity: 0;
+        text-align: center;
+      }
+      .card-num { 
+        position: absolute; top: -30px; left: -30px; 
+        width: 80px; height: 80px; background: var(--accent-solution); 
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-display); font-weight: 900; font-size: 40px; color: #fff;
+      }
+      .transform-row { display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 20px; }
+      .before { font-family: var(--font-body); font-size: 50px; color: var(--text-secondary); }
+      .after { font-size: 80px; opacity: 0; }
+      .scribble-arrow { width: 100px; height: 40px; }
+      #s10-arrow-path { stroke-dasharray: 200; stroke-dashoffset: 200; }
+      .check { color: #00FF00; font-size: 60px; opacity: 0; }
+      .label { font-family: var(--font-script); font-size: 40px; color: #fff; opacity: 0.6; }
+
+      .s10-caption { text-align: center; margin-top: 40px; }
+      .s10-caption .line { font-family: var(--font-display); font-weight: 900; font-size: 55px; }
+      .underline { text-decoration: underline; text-decoration-color: var(--accent-solution); text-underline-offset: 10px; }
+    </style>
+
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        
+        tl.fromTo('#s10-card', { y: 100, opacity: 0, rotate: -5 }, { y: 0, opacity: 1, rotate: -1, duration: 0.6, ease: "power2.out" }, 0.2);
+        
+        // Elite Timing: Transform logic
+        tl.to('#s10-arrow-path', { stroke-dashoffset: 0, duration: 0.4 }, 0.8);
+        tl.to('#s10-after', { opacity: 1, scale: 1.1, duration: 0.3, ease: "back.out(2)" }, 1.2);
+        tl.to('#s10-before', { opacity: 0.4, duration: 0.3 }, 1.2);
+        
+        tl.fromTo('#s10-check', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 1.5);
+
+        tl.set({}, {}, 2);
+        window.__timelines['scene10-solution-step2'] = tl;
+      })();
+    </script>
+  </div>
+</template>

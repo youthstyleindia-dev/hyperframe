@@ -1,0 +1,14 @@
+<template id="ambient_bg_template">
+  <div data-composition-id="ambient_bg" data-start="0" data-duration="40">
+    <div id="bg_f" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%, #15151A 0%, #050508 100%);"></div>
+    <script>
+      (function() {
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.to('#bg_f', { background: 'radial-gradient(circle at 50% 40%, #1A152A 0%, #050508 100%)', duration: 1.2 }, 22);
+        tl.set({}, {}, 40);
+        window.__timelines['ambient_bg'] = tl;
+      })();
+    </script>
+  </div>
+</template>

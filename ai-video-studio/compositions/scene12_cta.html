@@ -1,0 +1,31 @@
+<template>
+  <div id="scene12_cta" class="scene-layer" style="justify-content: center; align-items: center;">
+    <div class="ghost-bg-text">FIX</div>
+    
+    <div class="flex-col" style="align-items: center; width: 100%; text-align: center;">
+      <div class="serif-text" style="margin-bottom: 60px;">I'll send it to you.</div>
+      
+      <div class="cta-button" style="background: #8B5CF6; color: white; padding: 40px 80px; border-radius: 60px; box-shadow: 0 20px 40px rgba(139, 92, 246, 0.4); position: relative;">
+        <div class="label-text" style="color: white; font-size: 32px; font-weight: 800; letter-spacing: 2px;">COMMENT "FIX"</div>
+        <div class="arrow-cta" style="position: absolute; top: -80px; right: -40px; transform: rotate(20deg);">
+           <svg width="100" height="100" viewbox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             <path d="M12 19V5M5 12l7-7 7 7" />
+           </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  (function() {
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline();
+    window.__timelines['scene12_cta'] = tl;
+
+    tl.from('#scene12_cta', { opacity: 0, duration: 0.5 })
+      .from('.serif-text', { y: 20, opacity: 0, duration: 0.8 })
+      .from('.cta-button', { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.4)
+      .from('.arrow-cta', { x: -30, y: 30, opacity: 0, duration: 0.6, ease: "power2.out" }, 0.8);
+  })();
+</script>

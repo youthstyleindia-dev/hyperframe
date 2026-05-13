@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+    <title>AI Documentary Engine - Hyperframes</title>
+    <link rel="stylesheet" href="style_antigravity.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #000; overflow: hidden; margin: 0; }
+        #root { width: 1080px; height: 1920px; position: relative; background: #050505; }
+        
+        #caption-layer {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .kinetic-caption {
+            font-size: 120px;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            position: absolute;
+        }
+
+        .power-word {
+            color: #7c3aed;
+            font-size: 180px;
+            filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.8));
+        }
+
+        #vfx-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 500;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .volumetric-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        #video-subject {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7) contrast(1.2) saturate(0.8);
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <div id="vfx-overlay"></div>
+        
+        <div id="subject-container" style="position:absolute; inset:0; z-index: 1;">
+            <img id="video-subject" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1080&q=80">
+        </div>
+
+        <div id="caption-layer">
+            <!-- Dynamic captions injected here -->
+        </div>
+
+        <div id="ui-layer" style="position:absolute; inset:0; z-index: 800; pointer-events:none;">
+            <!-- Contextual UI elements like scanlines or data readouts -->
+        </div>
+    </div>
+
+    <script src="app_documentary.js"></script>
+</body>
+</html>
